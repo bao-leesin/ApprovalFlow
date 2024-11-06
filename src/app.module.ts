@@ -1,10 +1,32 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { LoaiBaoCaoController } from './app.controller';
+import { LoaiBaoCaoService } from './services/loaibaocao.service';
+//Danh sách schema
+import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
+import { HttpModule } from '@nestjs/axios';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+
+export const schemas = [{ name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema }];
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    HttpModule,
+    ConfigModule.forRoot({
+      isGlobal: true
+    }),
+    //Cấu hình cho các service restfulAPI
+    MongooseModule.forRootAsync({
+      useFactory: async (configService: ConfigService) => {
+        return {
+          uri: configService.get<string>('MONGODB_URL'), // Lấy đường dẫn MongoDB từ biến môi trường
+        };
+      },
+      inject: [ConfigService], // Inject ConfigService vào factory
+    }),
+    MongooseModule.forFeature(schemas), //Danh sách toàn bộ schema của các DV
+  ],
+  controllers: [LoaiBaoCaoController],
+  providers: [LoaiBaoCaoService],
 })
 export class AppModule {}
