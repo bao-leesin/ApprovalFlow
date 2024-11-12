@@ -1,5 +1,7 @@
 {
   "MaDinhDanh": "H26",
+   "Quy": 3,
+  "Nam": 2024,
   "TenDonViHanhChinh": "Thành phố Hà Nội",
   "TaiLieu": {
     "TaiLieuHuyen": 5,

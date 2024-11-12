@@ -4,7 +4,9 @@ import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 //Khai báo controller và service
 import { LoaiBaoCaoController } from './app.controller';
+import { DynamicDataController } from './dynamic-data.controller';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
+import { DynamicDataService } from './services/dynamic-data.service';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
 
@@ -27,7 +29,7 @@ export const schemas = [{ name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema }];
     }),
     MongooseModule.forFeature(schemas), //Danh sách toàn bộ schema của các DV
   ],
-  controllers: [LoaiBaoCaoController],
-  providers: [LoaiBaoCaoService],
+  controllers: [LoaiBaoCaoController,DynamicDataController],
+  providers: [LoaiBaoCaoService,DynamicDataService],
 })
 export class AppModule {}
