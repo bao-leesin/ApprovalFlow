@@ -1,0 +1,24 @@
+{
+  "MaDinhDanh": "H26.45",
+  "TenDonViHanhChinh": "Quận Hai Bà Trưng",
+  "ThietBiKyThuat": {
+    "SoMayTinh": 10,
+    "SoMayQuay": 5,
+    "SoMayThuAm": 8,
+    "SoMayAnh": 12,
+    "SoPhanMemTruyenHinh": 3,
+    "SoPhanMemPhatThanh": 4
+  },
+  "NhanLuc": {
+    "TongNhanSu": 3,
+    "NhanSuNoiDung": 1,
+    "NhanSuKyThuat": 1,
+    "NhanSuKhac": 1
+  },
+  "NoiDungTuSanXuat": {
+    "SoChuongTrinhPhatThanh": 30,
+    "SoChuongTrinhTruyenHinh": 25,
+    "SoSanPhamDaPhuongTien": 18
+  },
+  "GhiChu": "Thông tin ghi chú thêm (nếu có)"
+}

@@ -1,0 +1,13 @@
+{
+  "MaDinhDanh": "H26",
+  "TenDonViHanhChinh": "Thành phố Hà Nội",
+  "TaiLieu": {
+    "TaiLieuHuyen": 5,
+    "TaiLieuXa": 10
+  },
+  "BanTinGiay": {
+    "BanTinHuyen": 3,
+    "BanTinXa": 8
+  },
+  "GhiChu": "Thông tin ghi chú thêm (nếu có)"
+}

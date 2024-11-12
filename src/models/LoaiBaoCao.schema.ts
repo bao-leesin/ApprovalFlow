@@ -5,6 +5,8 @@ enum LoaiGiaTri {
   String = 'string',
   Number = 'number',
   Object = 'object',
+  Date = 'date',
+  DateTime = 'datetime',
 }
 
 enum TrangThaiBaoCao {
@@ -14,15 +16,39 @@ enum TrangThaiBaoCao {
 }
 
 @Schema({ _id: false })
+class Range {
+  @Prop({ required: true })
+  min: number;
+
+  @Prop({ required: true })
+  max: number;
+}
+
+@Schema({ _id: false })
 class QuyLuat {
+  @Prop({ required: false })
+  parentId?: String;
+
   @Prop({ required: false })
   greaterThan?: number;
 
   @Prop({ required: false })
-  notNull?: boolean;
+  greaterThanOrEqual?: number;
 
   @Prop({ required: false })
-  range?: { min: number; max: number };
+  maxLength?: number;
+
+  @Prop({ required: false })
+  notNull?: boolean;
+
+  @Prop({ type: Range, required: false })
+  range?: Range;
+
+  @Prop({ type: [Number], required: false, default: undefined })
+  option?: number [];
+
+  @Prop({ type: [String], required: false, default: undefined })
+  total?: String [];
 }
 
 @Schema({ _id: false })
@@ -37,10 +63,11 @@ class TruongThongTin {
   LoaiGiaTri: LoaiGiaTri;
 
   @Prop({ required: true })
+  Cap: number;
+
+  @Prop({ type: QuyLuat, required: true })
   QuyLuat: QuyLuat;
 }
-
-const TruongThongTinSchema = SchemaFactory.createForClass(TruongThongTin);
 
 @Schema()
 export class LoaiBaoCao extends Document {
@@ -53,7 +80,7 @@ export class LoaiBaoCao extends Document {
   @Prop({ required: true })
   CapBaoCao: number;
 
-  @Prop({ type: [TruongThongTinSchema], required: true })
+  @Prop({ type: [TruongThongTin], required: true })
   DinhNghiaTruong: TruongThongTin[];
 
   @Prop({ required: true, enum: TrangThaiBaoCao })

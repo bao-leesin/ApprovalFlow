@@ -1,29 +1,26 @@
-import { Injectable,NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { LoaiBaoCao } from '../models/LoaiBaoCao.schema';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
+import { DefaultResponse } from '../models/DefaultResponse';
 
 @Injectable()
 export class LoaiBaoCaoService {
   constructor(@InjectModel(LoaiBaoCao.name) private readonly LoaiBaoCaoModel: Model<LoaiBaoCao>) {}
-  
-  async create(LoaiBaoCao: LoaiBaoCao): Promise<{TrangThaiGui: Number, MoTa: String, NoiDung: String}> {
-    try{
+
+  // Tạo mới loại báo cáo
+  async create(LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
+    try {
       const newLoaiBaoCao = new this.LoaiBaoCaoModel(LoaiBaoCao);
       await newLoaiBaoCao.save();
-      return { 
-        TrangThaiGui: 1, 
-        MoTa: "Thêm mới thành công", 
-        NoiDung: ""};
-    }catch(error){
-      return { 
-        TrangThaiGui: 0, 
-        MoTa: "Thêm mới không thành công", 
-        NoiDung: error.message};
+      return DefaultResponse.success('Thêm mới thành công');
+    } catch (error) {
+      return DefaultResponse.error('Thêm mới không thành công', error.message);
     }
   }
 
-  async findAll(page: number = 1, limit: number = 10): Promise<{TrangThaiGui: Number, MoTa: String, NoiDung: any}> {
+  // Lấy tất cả loại báo cáo với phân trang
+  async findAll(page: number = 1, limit: number = 10): Promise<DefaultResponse> {
     try {
       const skip = (page - 1) * limit;
       const total = await this.LoaiBaoCaoModel.countDocuments();
@@ -32,113 +29,83 @@ export class LoaiBaoCaoService {
         .skip(skip)
         .limit(limit)
         .exec();
-      return {
-        TrangThaiGui: 1,
-        MoTa: 'Lấy thông tin thành công',
-        NoiDung: {
-          data: LoaiBaoCaos,
-          total: total,
-          page: page,
-          last_page: Math.ceil(total / limit),
-        },
-      };
+
+      return DefaultResponse.success({
+        data: LoaiBaoCaos,
+        total: total,
+        page: page,
+        last_page: Math.ceil(total / limit),
+      });
     } catch (error) {
-      return {
-        TrangThaiGui: 0,
-        MoTa: 'Lấy thông tin không thành công',
-        NoiDung: error.message,
-      };
+      return DefaultResponse.error('Lấy thông tin không thành công', error.message);
     }
   }
 
-  // Phương thức tìm kiếm gần đúng
-  async search(query: string, page: number = 1, limit: number = 10): Promise<{TrangThaiGui: Number, MoTa: String, NoiDung: any}> {
+  // Tìm kiếm loại báo cáo theo chuỗi query
+  async search(query: string, page: number = 1, limit: number = 10): Promise<DefaultResponse> {
     const regex = new RegExp(query, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
     const skip = (page - 1) * limit;
+
     try {
       const total = await this.LoaiBaoCaoModel
-      .countDocuments({
-        $or: [
-          { TenBaoCao: regex },
-        ],
-      });
+        .countDocuments({
+          $or: [{ TenBaoCao: regex }],
+        });
       const LoaiBaoCaos = await this.LoaiBaoCaoModel
-      .find({
-        $or: [
-          { TenBaoCao: regex },
-        ],
-      })
-      .skip(skip)
-      .limit(limit)
-      .exec();
-      //Trả về kết quả
-      return {
-        TrangThaiGui: 1,
-        MoTa: 'Lấy thông tin thành công',
-        NoiDung: {
-          data: LoaiBaoCaos,
-          total: total,
-          page: page,
-          last_page: Math.ceil(total / limit),
-        },
-      };
+        .find({
+          $or: [{ TenBaoCao: regex }],
+        })
+        .skip(skip)
+        .limit(limit)
+        .exec();
+
+      return DefaultResponse.success({
+        data: LoaiBaoCaos,
+        total: total,
+        page: page,
+        last_page: Math.ceil(total / limit),
+      });
     } catch (error) {
-      return {
-        TrangThaiGui: 0,
-        MoTa: 'Lấy thông tin không thành công',
-        NoiDung: error.message,
+      return DefaultResponse.error('Lấy thông tin không thành công', error.message);
+    }
+  }
+
+  // Tìm loại báo cáo theo ID
+  async findOne(id: string): Promise<DefaultResponse> {
+    try {
+      const loaiBaoCao = await this.LoaiBaoCaoModel.findById(id).exec();
+      if (!loaiBaoCao) {
+        return DefaultResponse.failure('Không tìm thấy đối tượng');
       }
+      return DefaultResponse.success(loaiBaoCao);
+    } catch (error) {
+      return DefaultResponse.error('Tìm đối tượng không thành công', error.message);
     }
   }
 
-  async findOne(id: string): Promise<{ TrangThaiGui: Number, MoTa: String, NoiDung: any }> {
+  // Cập nhật loại báo cáo theo ID
+  async update(id: string, LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
     try {
-      await this.LoaiBaoCaoModel.findById(id).exec();
-      return {
-        TrangThaiGui: 1,
-        MoTa: 'Tìm đối tượng thành công',
-        NoiDung: '',
-       };
+      const updatedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndUpdate(id, LoaiBaoCao, { new: true }).exec();
+      if (!updatedLoaiBaoCao) {
+        return DefaultResponse.failure('Cập nhật không thành công');
+      }
+      return DefaultResponse.success(updatedLoaiBaoCao);
     } catch (error) {
-      return { 
-        TrangThaiGui: 0,
-        MoTa: 'Tìm đối tượng không thành công',
-        NoiDung: error.message,
-       };
+      return DefaultResponse.error('Cập nhật không thành công', error.message);
     }
   }
 
-  async update(id: string, LoaiBaoCao: LoaiBaoCao): Promise<{ TrangThaiGui: Number, MoTa: String, NoiDung: any }> {
+  // Xóa loại báo cáo theo ID
+  async delete(id: string): Promise<DefaultResponse> {
     try {
-      await this.LoaiBaoCaoModel.findByIdAndUpdate(id, LoaiBaoCao, {new: true}).exec();
-      return { 
-        TrangThaiGui: 1,
-        MoTa: 'Cập nhật thành công',
-        NoiDung: ''
-       };
+      const deletedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
+      if (!deletedLoaiBaoCao) {
+        return DefaultResponse.failure('Xóa đối tượng không thành công');
+      }
+      return DefaultResponse.success('Xóa đối tượng thành công');
     } catch (error) {
-      return { 
-        TrangThaiGui: 0,
-        MoTa: 'Cập nhật không thành công',
-        NoiDung: error.message
-       };
-    }
-  }
-
-  async delete(id: string): Promise<{ TrangThaiGui: Number, MoTa: String, NoiDung: any }> {
-    try {
-      await this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
-      return { 
-        TrangThaiGui: 1,  
-        MoTa: 'Xóa đối tượng thành công', 
-        NoiDung: ''
-      };
-    } catch (error) {
-      return { 
-        TrangThaiGui: 0,  
-        MoTa: 'Xóa đối tượng không thành công', 
-        NoiDung: error.message 
-      };
+      return DefaultResponse.error('Xóa đối tượng không thành công', error.message);
     }
   }
 }

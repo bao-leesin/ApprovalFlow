@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { HttpModule } from '@nestjs/axios';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+//Khai báo controller và service
 import { LoaiBaoCaoController } from './app.controller';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
-import { HttpModule } from '@nestjs/axios';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { MongooseModule } from '@nestjs/mongoose';
 
 export const schemas = [{ name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema }];
 

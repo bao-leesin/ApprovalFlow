@@ -1,0 +1,297 @@
+{
+    "IDBaoCao": "2",
+    "TenBaoCao": "Số liệu hoạt động truyền thanh - truyền hình cấp huyện",
+    "CapBaoCao": 2,
+    "DinhNghiaTruong": [
+        {
+            "IDTruong": "MaDinhDanh",
+            "TenTruong": "Mã định danh (Quyết định số 20/2020/QĐ-TTg ngày 22/7/2020 của Thủ tướng Chính phủ)",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Quy",
+            "TenTruong": "Quý",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "Nam",
+            "TenTruong": "Năm",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "TenDonViHanhChinh",
+            "TenTruong": "Tên đơn vị hành chính",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "ThietBiKyThuat",
+            "TenTruong": "Thiết bị kỹ thuật, công nghệ phục vụ sản xuất nội dung chương trình",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "SoMayTinh",
+            "TenTruong": "Số lượng máy tính",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "default": 0,
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoMayQuay",
+            "TenTruong": "Số lượng máy quay phim",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoMayThuAm",
+            "TenTruong": "Số lượng máy thu âm kỹ thuật số",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoMayAnh",
+            "TenTruong": "Số lượng máy ảnh",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoPhanMemTruyenHinh",
+            "TenTruong": "Số lượng phần mềm biên tập chương trình truyền hình",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoPhanMemPhatThanh",
+            "TenTruong": "Số lượng phần mềm biên tập chương trình phát thanh",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "ThietBiKyThuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "NhanLuc",
+            "TenTruong": "Nhân lực",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "TongNhanSu",
+            "TenTruong": "Tổng số người hiện có",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NhanLuc",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "NhanSuNoiDung",
+            "TenTruong": "Số người thực hiện công việc liên quan đến sản xuất nội dung",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NhanLuc",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "NhanSuKyThuat",
+            "TenTruong": "Số người thực hiện công việc liên quan đến kỹ thuật",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NhanLuc",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "NhanSuKhac",
+            "TenTruong": "Số người làm công việc khác",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NhanLuc",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "NoiDungTuSanXuat",
+            "TenTruong": "Nội dung chương trình tự sản xuất (theo kỳ báo cáo)",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "SoChuongTrinhPhatThanh",
+            "TenTruong": "Số lượng chương trình phát thanh",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NoiDungTuSanXuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoChuongTrinhTruyenHinh",
+            "TenTruong": "Số lượng chương trình truyền hình",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NoiDungTuSanXuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "SoSanPhamDaPhuongTien",
+            "TenTruong": "Các sản phẩm truyền thông đa phương tiện (Videoclip, Infographic,..)",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "NoiDungTuSanXuat",
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel1",
+            "TenTruong": "Ad Unit Level 1",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel2",
+            "TenTruong": "Ad Unit Level 2",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel3",
+            "TenTruong": "Ad Unit Level 3",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NguoiTao",
+            "TenTruong": "Người tạo",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NgayTao",
+            "TenTruong": "Ngày tạo",
+            "LoaiGiaTri": "datetime",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel1",
+            "TenTruong": "Code Level 1",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel2",
+            "TenTruong": "Code Level 2",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel3",
+            "TenTruong": "Code Level 3",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Status",
+            "TenTruong": "Trạng thái",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Version",
+            "TenTruong": "Phiên bản",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        }
+    ],
+    "TrangThaiBaoCao": 1
+}

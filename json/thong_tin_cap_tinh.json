@@ -1,0 +1,211 @@
+{
+    "IDBaoCao": "7",
+    "TenBaoCao": "Số liệu tài liệu không kinh doanh và bản tin giấy",
+    "CapBaoCao": 1,
+    "DinhNghiaTruong": [
+        {
+            "IDTruong": "MaDinhDanh",
+            "TenTruong": "Mã định danh (Quyết định số 20/2020/QĐ-TTg ngày 22/7/2020 của Thủ tướng Chính phủ)",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Quy",
+            "TenTruong": "Quý",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "Nam",
+            "TenTruong": "Năm",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "TenDonViHanhChinh",
+            "TenTruong": "Tên đơn vị hành chính",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "TaiLieu",
+            "TenTruong": "Số lượng Tài liệu không kinh doanh",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "TaiLieuHuyen",
+            "TenTruong": "Cấp huyện",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "TaiLieu",
+                "notNull": true,
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "TaiLieuXa",
+            "TenTruong": "Cấp xã",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "TaiLieu",
+                "notNull": true,
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "BanTinGiay",
+            "TenTruong": "Số lượng Bản tin giấy",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BanTinHuyen",
+            "TenTruong": "Cấp huyện",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "BanTinGiay",
+                "notNull": true,
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "BanTinXa",
+            "TenTruong": "Cấp xã",
+            "LoaiGiaTri": "number",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "BanTinGiay",
+                "notNull": true,
+                "greaterThanOrEqual": 0
+            }
+        },
+        {
+            "IDTruong": "GhiChu",
+            "TenTruong": "Ghi chú",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": false,
+                "maxLength": 500
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel1",
+            "TenTruong": "Ad Unit Level 1",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel2",
+            "TenTruong": "Ad Unit Level 2",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel3",
+            "TenTruong": "Ad Unit Level 3",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NguoiTao",
+            "TenTruong": "Người tạo",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NgayTao",
+            "TenTruong": "Ngày tạo",
+            "LoaiGiaTri": "datetime",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel1",
+            "TenTruong": "Code Level 1",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel2",
+            "TenTruong": "Code Level 2",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel3",
+            "TenTruong": "Code Level 3",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Status",
+            "TenTruong": "Trạng thái",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Version",
+            "TenTruong": "Phiên bản",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        }
+    ],
+    "TrangThaiBaoCao": 1
+}
