@@ -1,0 +1,268 @@
+{
+  "IDBaoCao": "1",
+  "TenBaoCao": "Số liệu hoạt động truyền thanh cấp xã",
+  "CapBaoCao": 3,
+  "DinhNghiaTruong": [
+    {
+      "IDTruong": "MaDinhDanh",
+      "TenTruong": "Mã định danh (Quyết định số 20/2020/QĐ-TTg ngày 22/7/2020 của Thủ tướng Chính phủ)",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "Quy",
+      "TenTruong": "Quý",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "greaterThan": 0,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "Nam",
+      "TenTruong": "Năm",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "greaterThan": 0,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "TenDonViHanhChinh",
+      "TenTruong": "Tên đơn vị hành chính",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "TongSoThon",
+      "TenTruong": "Tổng số thôn, tổ dân phố,... của xã, phường, thị trấn",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "greaterThanOrEqual": 0,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "DaiCoDayVaKhongDay",
+      "TenTruong": "Đài có dây/không dây FM",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true,
+        "option": [0, 1]
+      }
+    },
+    {
+      "IDTruong": "DaiUngDungCntt",
+      "TenTruong": "Đài ứng dụng CNTT-VT",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true,
+        "option": [0, 1]
+      }
+    },
+    {
+      "IDTruong": "CumLoaUngDungCntt",
+      "TenTruong": "Cụm loa ứng dụng CNTT-VT",
+      "LoaiGiaTri": "object",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "CumLoaUngDungCnttHoatDong",
+      "TenTruong": "Số lượng cụm loa đang hoạt động",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "CumLoaUngDungCntt",
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "CumLoaUngDungCnttKhongHoatDong",
+      "TenTruong": "Số lượng cụm loa hỏng, không hoạt động",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "CumLoaUngDungCntt",
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "SoLuongChuongTrinhPhatThanhTuSx",
+      "TenTruong": "Số lượng chương trình phát thanh tự sản xuất (theo kỳ báo cáo)",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "NhanLuc",
+      "TenTruong": "Nhân lực",
+      "LoaiGiaTri": "object",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "TongNhanSu",
+      "TenTruong": "Tổng số người làm việc",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "NhanLuc",
+        "notNull": true,
+        "greaterThanOrEqual": 0,
+        "total": [
+          "NhanSuVanHoaXaHoi",
+          "NhanSuKhac",
+          "NhanSuKhongChuyenTrach"
+        ]
+      }
+    },
+    {
+      "IDTruong": "NhanSuVanHoaXaHoi",
+      "TenTruong": "Công chức văn hóa - xã hội kiêm nhiệm",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "NhanLuc",
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "NhanSuKhac",
+      "TenTruong": "Công chức khác kiêm nhiệm",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "NhanLuc",
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "NhanSuKhongChuyenTrach",
+      "TenTruong": "Người hoạt động không chuyên trách",
+      "LoaiGiaTri": "number",
+      "Cap": 2,
+      "QuyLuat": {
+        "parentId": "NhanLuc",
+        "notNull": true,
+        "greaterThanOrEqual": 0
+      }
+    },
+    {
+      "IDTruong": "AdUnitLevel1",
+      "TenTruong": "Ad Unit Level 1",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "AdUnitLevel2",
+      "TenTruong": "Ad Unit Level 2",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "AdUnitLevel3",
+      "TenTruong": "Ad Unit Level 3",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "NguoiTao",
+      "TenTruong": "Người tạo",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "NgayTao",
+      "TenTruong": "Ngày tạo",
+      "LoaiGiaTri": "datetime",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "CodeLevel1",
+      "TenTruong": "Code Level 1",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "maxLength": 20,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "CodeLevel2",
+      "TenTruong": "Code Level 2",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "maxLength": 20,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "CodeLevel3",
+      "TenTruong": "Code Level 3",
+      "LoaiGiaTri": "string",
+      "Cap": 1,
+      "QuyLuat": {
+        "maxLength": 20,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "Status",
+      "TenTruong": "Trạng thái",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "Version",
+      "TenTruong": "Phiên bản",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "notNull": true
+      }
+    }
+  ],
+  "TrangThaiBaoCao": 1
+}

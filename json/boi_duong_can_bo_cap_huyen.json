@@ -1,0 +1,159 @@
+{
+    "IDBaoCao": "6",
+    "TenBaoCao": "Số liệu tập huấn, bồi dưỡng cán bộ cấp huyện",
+    "CapBaoCao": 2,
+    "DinhNghiaTruong": [
+        {
+            "IDTruong": "MaDinhDanh",
+            "TenTruong": "Mã định danh (Quyết định số 20/2020/QĐ-TTg ngày 22/7/2020 của Thủ tướng Chính phủ)",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Quy",
+            "TenTruong": "Quý",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "Nam",
+            "TenTruong": "Năm",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "TenDonViHanhChinh",
+            "TenTruong": "Tên đơn vị hành chính",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CanBoBoiDuong",
+            "TenTruong": "Số lượng cán bộ cấp huyện được tập huấn, bồi dưỡng",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "GhiChu",
+            "TenTruong": "Ghi chú",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": false,
+                "maxLength": 500
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel1",
+            "TenTruong": "Ad Unit Level 1",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel2",
+            "TenTruong": "Ad Unit Level 2",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel3",
+            "TenTruong": "Ad Unit Level 3",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NguoiTao",
+            "TenTruong": "Người tạo",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NgayTao",
+            "TenTruong": "Ngày tạo",
+            "LoaiGiaTri": "datetime",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel1",
+            "TenTruong": "Code Level 1",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel2",
+            "TenTruong": "Code Level 2",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel3",
+            "TenTruong": "Code Level 3",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Status",
+            "TenTruong": "Trạng thái",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Version",
+            "TenTruong": "Phiên bản",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        }
+    ],
+    "TrangThaiBaoCao": 1
+}

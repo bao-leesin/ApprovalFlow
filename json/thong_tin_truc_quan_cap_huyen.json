@@ -1,0 +1,253 @@
+{
+    "IDBaoCao": "4",
+    "TenBaoCao": "Số liệu về thông tin trực quan cấp huyện",
+    "CapBaoCao": 2,
+    "DinhNghiaTruong": [
+        {
+            "IDTruong": "MaDinhDanh",
+            "TenTruong": "Mã định danh (Quyết định số 20/2020/QĐ-TTg ngày 22/7/2020 của Thủ tướng Chính phủ)",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Quy",
+            "TenTruong": "Quý",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "Nam",
+            "TenTruong": "Năm",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true,
+                "greaterThan": 0
+            }
+        },
+        {
+            "IDTruong": "TenDonViHanhChinh",
+            "TenTruong": "Tên đơn vị hành chính",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CongThongTinDienTu",
+            "TenTruong": "Số lượng cổng thông tin điện tử cấp huyện",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinDienTuCongCong",
+            "TenTruong": "Bảng tin điện tử công cộng cấp huyện",
+            "LoaiGiaTri": "object",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "DaKetNoiHeThongNguon",
+            "TenTruong": "Bảng tin kết nối với Hệ thống thông tin nguồn cấp tỉnh",
+            "LoaiGiaTri": "object",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "BangTinDienTuCongCong",
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinKetNoiSoLuong",
+            "TenTruong": "Số lượng bảng tin",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "DaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinKetNoiChuongTrinh",
+            "TenTruong": "Tổng số chương trình đã phát",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "DaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinKetNoiThoiLuong",
+            "TenTruong": "Thời lượng chương trình đã phát",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "DaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "ChuaKetNoiHeThongNguon",
+            "TenTruong": "Bảng tin chưa kết nối với Hệ thống thông tin nguồn cấp tỉnh",
+            "LoaiGiaTri": "object",
+            "Cap": 2,
+            "QuyLuat": {
+                "parentId": "BangTinDienTuCongCong",
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinChuaKetNoiSoLuong",
+            "TenTruong": "Số lượng bảng tin",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "ChuaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinChuaKetNoiChuongTrinh",
+            "TenTruong": "Tổng số chương trình đã phát",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "ChuaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "BangTinChuaKetNoiThoiLuong",
+            "TenTruong": "Tổng thời lượng chương trình đã phát",
+            "LoaiGiaTri": "number",
+            "Cap": 3,
+            "QuyLuat": {
+                "parentId": "ChuaKetNoiHeThongNguon",
+                "greaterThanOrEqual": 0,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "GhiChu",
+            "TenTruong": "Ghi chú",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": false,
+                "maxLength": 500
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel1",
+            "TenTruong": "Ad Unit Level 1",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel2",
+            "TenTruong": "Ad Unit Level 2",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "AdUnitLevel3",
+            "TenTruong": "Ad Unit Level 3",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NguoiTao",
+            "TenTruong": "Người tạo",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "NgayTao",
+            "TenTruong": "Ngày tạo",
+            "LoaiGiaTri": "datetime",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel1",
+            "TenTruong": "Code Level 1",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel2",
+            "TenTruong": "Code Level 2",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "CodeLevel3",
+            "TenTruong": "Code Level 3",
+            "LoaiGiaTri": "string",
+            "Cap": 1,
+            "QuyLuat": {
+                "maxLength": 20,
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Status",
+            "TenTruong": "Trạng thái",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        },
+        {
+            "IDTruong": "Version",
+            "TenTruong": "Phiên bản",
+            "LoaiGiaTri": "number",
+            "Cap": 1,
+            "QuyLuat": {
+                "notNull": true
+            }
+        }
+    ],
+    "TrangThaiBaoCao": 1
+}

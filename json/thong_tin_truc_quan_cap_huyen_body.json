@@ -1,0 +1,20 @@
+{
+  "MaDinhDanh": "H26.45",
+  "Quy": 3,
+  "Nam": 2024,
+  "TenDonViHanhChinh": "Quận Hai Bà Trưng",
+  "CongThongTinDienTu": 1,
+  "BangTinDienTuCongCong": {
+    "DaKetNoiHeThongNguon": {
+      "BangTinKetNoiSoLuong": 2,
+      "BangTinKetNoiChuongTrinh": 5,
+      "BangTinKetNoiThoiLuong": 120
+    },
+    "ChuaKetNoiHeThongNguon": {
+      "BangTinChuaKetNoiSoLuong": 1,
+      "BangTinChuaKetNoiChuongTrinh": 4,
+      "BangTinChuaKetNoiThoiLuong": 60
+    }
+  },
+  "GhiChu": "Thông tin ghi chú thêm (nếu có)"
+}

@@ -1,0 +1,20 @@
+{
+  "MaDinhDanh": "H26.45.27",
+   "Quy": 3,
+  "Nam": 2024,
+  "TenDonViHanhChinh": "Phường Minh Khai",
+  "TongSoThon": 10,
+  "DaiCoDayVaKhongDay": 0,
+  "DaiUngDungCntt": 1,
+  "CumLoaUngDungCntt": {
+    "CumLoaUngDungCnttHoatDong": 5,
+    "CumLoaUngDungCnttKhongHoatDong": 2
+  },
+  "SoLuongChuongTrinhPhatThanhTuSx": 5,
+  "NhanLuc": {
+    "TongNhanSu": 5,
+    "NhanSuVanHoaXaHoi": 2,
+    "NhanSuKhac": 1,
+    "NhanSuKhongChuyenTrach": 2
+  }
+}
