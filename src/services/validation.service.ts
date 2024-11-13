@@ -28,9 +28,10 @@ export class ValidationService {
   async validateData(jsonData: any, IDbaocao: string): Promise<DefaultResponse> {
     const reportStructure = await this.getReportStructure(IDbaocao);
     const fieldDefinitions = reportStructure.DinhNghiaTruong;
+    const collectionName = reportStructure.LuuTru;
 
-    if (!fieldDefinitions) {
-      return DefaultResponse.error("Không tìm thấy cấu trúc trường dữ liệu","");
+    if (!fieldDefinitions || !collectionName) {
+      return DefaultResponse.error("Không tìm thấy cấu trúc dữ liệu tương ứng","");
     }
 
     const validationErrors = [];
@@ -69,7 +70,7 @@ export class ValidationService {
       }
     });
 
-    return validationErrors.length > 0 ? DefaultResponse.failure("Cấu trúc dữ liệu chưa đạt", validationErrors) : DefaultResponse.success("Cấu trúc dữ liệu đạt");
+    return validationErrors.length > 0 ? DefaultResponse.failure("Cấu trúc dữ liệu chưa đạt", validationErrors) : DefaultResponse.success(collectionName);
   }
 
   // Hàm truy xuất giá trị từ JSON dựa vào fieldPath
