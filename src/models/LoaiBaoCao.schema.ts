@@ -69,7 +69,7 @@ class TruongThongTin {
   QuyLuat: QuyLuat;
 }
 
-@Schema()
+@Schema({collection: 'report_structure'})
 export class LoaiBaoCao extends Document {
   @Prop({ required: true })
   IDBaoCao: string;
@@ -79,6 +79,9 @@ export class LoaiBaoCao extends Document {
 
   @Prop({ required: true })
   CapBaoCao: number;
+
+  @Prop({ required: true })
+  TenLuuTru: String;
 
   @Prop({ type: [TruongThongTin], required: true })
   DinhNghiaTruong: TruongThongTin[];
