@@ -9,7 +9,8 @@ export class DynamicDataService {
   constructor(@InjectConnection() private readonly connection: Connection) {}
 
   // Hàm chèn dữ liệu mới vào một collection chỉ định
-  async insertData(collectionName: string, data: any): Promise<DefaultResponse> {    try {
+  async insertData(collectionName: string, data: any): Promise<DefaultResponse> {    
+    try {
       const collection = this.connection.collection(collectionName);
       const result = await collection.insertOne(data);      
       // Nếu dữ liệu được thêm thành công, trả về DefaultResponse với trạng thái thành công
