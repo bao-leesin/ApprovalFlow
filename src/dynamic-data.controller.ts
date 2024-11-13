@@ -7,47 +7,47 @@ export class DynamicDataController {
   constructor(private readonly dynamicDataService: DynamicDataService) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
-  @Post('insert/:collectionName')
+  @Post('insert/:idbaocao')
   async insertData(
-    @Param('collectionName') collectionName: string,
+    @Param('idbaocao') idbaocao: string,
     @Body() data: any,
   ): Promise<DefaultResponse> {
-    return this.dynamicDataService.insertData(collectionName, data);
+    return this.dynamicDataService.insertData(idbaocao, data);
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định
-  @Post('update/:collectionName/:id')
+  @Post('update/:idbaocao/:id')
   async updateData(
-    @Param('collectionName') collectionName: string,
+    @Param('idbaocao') idbaocao: string,
     @Param('id') id: string,
     @Body() data: any,
   ): Promise<DefaultResponse> {
-    return this.dynamicDataService.updateData(collectionName, id, data);
+    return this.dynamicDataService.updateData(idbaocao, id, data);
   }
 
   // Xóa dữ liệu theo _id trong collection chỉ định
-  @Delete('delete/:collectionName/:id')
+  @Delete('delete/:idbaocao/:id')
   async deleteData(
-    @Param('collectionName') collectionName: string,
+    @Param('idbaocao') idbaocao: string,
     @Param('id') id: string,
   ): Promise<DefaultResponse> {
-    return this.dynamicDataService.deleteData(collectionName, id);
+    return this.dynamicDataService.deleteData(idbaocao, id);
   }
 
   // Lấy tất cả dữ liệu theo phân trang
-  @Get('all/:collectionName')
+  @Get('all/:idbaocao')
   async getAllData(
-    @Param('collectionName') collectionName: string,
+    @Param('idbaocao') idbaocao: string,
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
   ): Promise<DefaultResponse> {
-    return this.dynamicDataService.getAllData(collectionName, page, limit);
+    return this.dynamicDataService.getAllData(idbaocao, page, limit);
   }
 
   // Tìm kiếm theo trường thông tin gần đúng hoặc theo khoảng thời gian
-  @Get('search/:collectionName')
+  @Get('search/:idbaocao')
   async search(
-    @Param('collectionName') collectionName: string,
+    @Param('idbaocao') idbaocao: string,
     @Query('field') field: string | null,
     @Query('value') value: string | null,
     @Query('dateField') dateField: string | null,
@@ -57,7 +57,7 @@ export class DynamicDataController {
     @Query('limit') limit: number = 10,
   ): Promise<DefaultResponse> {
     return this.dynamicDataService.search(
-      collectionName,
+      idbaocao,
       field,
       value,
       dateField,

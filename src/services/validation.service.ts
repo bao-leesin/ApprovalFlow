@@ -4,8 +4,9 @@ import { MongoClient } from 'mongodb';
 import { DefaultResponse } from '../models/DefaultResponse';
 
 @Injectable()
-export class ValidationService {
+export class ReporstValidationService {
   private dbClient: MongoClient;
+  static validateData: any;
 
   constructor(private configService: ConfigService) {}
 
@@ -24,8 +25,19 @@ export class ValidationService {
     return collection.findOne({ IDbaocao: IDbaocao });
   }
 
+  async getCollectionName(IDbaocao: string) {
+    const db = await this.connectToDatabase();
+    const collection = db.collection('report_structure');
+    const document = collection.findOne({ IDbaocao: IDbaocao }) as any;
+    if(document && document.LuuTru){
+      return document.LuuTru;
+    }else{
+      return "";
+    }
+  }
+
   // Hàm validate chính
-  async validateData(jsonData: any, IDbaocao: string): Promise<DefaultResponse> {
+  async validateData(IDbaocao: string, jsonData: any): Promise<DefaultResponse> {
     const reportStructure = await this.getReportStructure(IDbaocao);
     const fieldDefinitions = reportStructure.DinhNghiaTruong;
     const collectionName = reportStructure.LuuTru;
