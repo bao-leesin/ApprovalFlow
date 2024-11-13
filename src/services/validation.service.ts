@@ -1,8 +1,7 @@
-// validation.service.ts
-
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MongoClient } from 'mongodb';
+import { DefaultResponse } from '../models/DefaultResponse';
 
 @Injectable()
 export class ValidationService {
@@ -26,7 +25,7 @@ export class ValidationService {
   }
 
   // Hàm validate chính
-  async validateData(jsonData: any, IDbaocao: string): Promise<string[] | boolean> {
+  async validateData(jsonData: any, IDbaocao: string): Promise<DefaultResponse> {
     const reportStructure = await this.getReportStructure(IDbaocao);
     const fieldDefinitions = reportStructure.DinhNghiaTruong;
 
@@ -70,7 +69,7 @@ export class ValidationService {
       }
     });
 
-    return validationErrors.length > 0 ? validationErrors : true;
+    return validationErrors.length > 0 ? DefaultResponse.failure("Cấu trúc dữ liệu chưa đạt", validationErrors) : DefaultResponse.success("Cấu trúc dữ liệu đạt");
   }
 
   // Hàm truy xuất giá trị từ JSON dựa vào fieldPath
