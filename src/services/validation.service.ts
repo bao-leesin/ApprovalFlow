@@ -30,7 +30,7 @@ export class ValidationService {
     const fieldDefinitions = reportStructure.DinhNghiaTruong;
 
     if (!fieldDefinitions) {
-      throw new Error('Field definitions not found');
+      return DefaultResponse.error("Không tìm thấy cấu trúc trường dữ liệu","");
     }
 
     const validationErrors = [];
