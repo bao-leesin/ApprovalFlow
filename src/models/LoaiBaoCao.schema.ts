@@ -81,7 +81,7 @@ export class LoaiBaoCao extends Document {
   CapBaoCao: number;
 
   @Prop({ required: true })
-  TenLuuTru: String;
+  LuuTru: String;
 
   @Prop({ type: [TruongThongTin], required: true })
   DinhNghiaTruong: TruongThongTin[];
