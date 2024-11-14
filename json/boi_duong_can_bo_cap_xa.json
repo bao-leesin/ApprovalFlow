@@ -2,6 +2,7 @@
   "IDBaoCao": "5",
   "TenBaoCao": "Số liệu tập huấn, bồi dưỡng cán bộ cấp xã",
   "CapBaoCao": 3,
+  "LuuTru": "boi_duong_can_bo_cap_xa",
   "DinhNghiaTruong": [
     {
       "IDTruong": "MaDinhDanh",

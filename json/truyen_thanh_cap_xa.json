@@ -2,6 +2,7 @@
   "IDBaoCao": "1",
   "TenBaoCao": "Số liệu hoạt động truyền thanh cấp xã",
   "CapBaoCao": 3,
+  "LuuTru": "truyen_thanh_cap_xa",
   "DinhNghiaTruong": [
     {
       "IDTruong": "MaDinhDanh",

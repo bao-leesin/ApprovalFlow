@@ -15,7 +15,7 @@ export class DynamicDataService {
       //Kiểm tra cấu trúc dữ liệu nhập
       const validResult = await this.reportsValidationService.validateData(idbaocao, data) as DefaultResponse;
       if (validResult.TrangThaiGui == 0) {
-        return DefaultResponse.failure("Cấu trúc dữ liệu không hợp lệ","")
+        return DefaultResponse.failure("Cấu trúc dữ liệu không hợp lệ",validResult.NoiDung);
       }else if(validResult.TrangThaiGui == 1){
           const collectionName = validResult.NoiDung;
           const collection = this.connection.collection(collectionName);
@@ -39,7 +39,7 @@ export class DynamicDataService {
       //Kiểm tra cấu trúc dữ liệu nhập
       const validResult = await this.reportsValidationService.validateData(idbaocao, data) as DefaultResponse;
       if (validResult.TrangThaiGui == 0) {
-        return DefaultResponse.failure("Cấu trúc dữ liệu không hợp lệ","")
+        return DefaultResponse.failure("Cấu trúc dữ liệu không hợp lệ",validResult.NoiDung);
       }else if(validResult.TrangThaiGui == 1){
           const collectionName = validResult.NoiDung;
           const collection = this.connection.collection(collectionName);

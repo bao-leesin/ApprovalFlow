@@ -2,7 +2,7 @@ import { Controller, Post, Body, Param, Get, Query, Delete } from '@nestjs/commo
 import { DynamicDataService } from './services/dynamic-data.service';
 import { DefaultResponse } from './models/DefaultResponse';
 
-@Controller('dynamic-data')
+@Controller('baocao')
 export class DynamicDataController {
   constructor(private readonly dynamicDataService: DynamicDataService) {}
 

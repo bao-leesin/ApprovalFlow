@@ -22,13 +22,14 @@ export class ReporstValidationService {
   async getReportStructure(IDbaocao: string) {
     const db = await this.connectToDatabase();
     const collection = db.collection('report_structure');
-    return collection.findOne({ IDbaocao: IDbaocao });
+    const document = await collection.findOne({ IDBaoCao: IDbaocao });
+    return document;
   }
 
   async getCollectionName(IDbaocao: string) {
     const db = await this.connectToDatabase();
     const collection = db.collection('report_structure');
-    const document = collection.findOne({ IDbaocao: IDbaocao }) as any;
+    const document = await collection.findOne({ IDBaoCao: IDbaocao }) as any;
     if(document && document.LuuTru){
       return document.LuuTru;
     }else{
@@ -39,7 +40,8 @@ export class ReporstValidationService {
   // Hàm validate chính
   async validateData(IDbaocao: string, jsonData: any): Promise<DefaultResponse> {
     const reportStructure = await this.getReportStructure(IDbaocao);
-    const fieldDefinitions = reportStructure.DinhNghiaTruong;
+    console.log(reportStructure);
+    const fieldDefinitions = reportStructure.DinhNghiaTruong;        
     const collectionName = reportStructure.LuuTru;
 
     if (!fieldDefinitions || !collectionName) {
