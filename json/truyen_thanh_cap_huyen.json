@@ -2,6 +2,7 @@
     "IDBaoCao": "2",
     "TenBaoCao": "Số liệu hoạt động truyền thanh - truyền hình cấp huyện",
     "CapBaoCao": 2,
+	"LuuTru": "truyen_thanh_cap_huyen",
     "DinhNghiaTruong": [
         {
             "IDTruong": "MaDinhDanh",

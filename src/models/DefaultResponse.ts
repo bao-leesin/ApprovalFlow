@@ -1,12 +1,12 @@
 export class DefaultResponse {
   TrangThaiGui: number;
   MoTa: string;
-  NoiDung: string;
+  NoiDung: any;
 
   constructor(
     trangThaiGui: number = 0,
     moTa: string = 'Thực thi không thành công',
-    noiDung: string = ''
+    noiDung: any = ''
   ) {
     this.TrangThaiGui = trangThaiGui;
     this.MoTa = moTa;
@@ -17,11 +17,11 @@ export class DefaultResponse {
     return new DefaultResponse(1, 'Thực thi thành công', noiDung);
   }
 
-  static failure(moTa: string, noiDung: string = ''): DefaultResponse {
+  static failure(moTa: string, noiDung: any = ''): DefaultResponse {
     return new DefaultResponse(0, moTa, noiDung);
   }
 
-  static error(moTa: string, noiDung: string = ''): DefaultResponse {
+  static error(moTa: string, noiDung: any = ''): DefaultResponse {
     return new DefaultResponse(-1, `Lỗi: ${moTa}`, noiDung);
   }
 }

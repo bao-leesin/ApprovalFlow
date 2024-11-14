@@ -2,6 +2,7 @@
     "IDBaoCao": "7",
     "TenBaoCao": "Số liệu tài liệu không kinh doanh và bản tin giấy",
     "CapBaoCao": 1,
+	"LuuTru": "thong_tin_tinh",
     "DinhNghiaTruong": [
         {
             "IDTruong": "MaDinhDanh",

@@ -2,6 +2,7 @@
     "IDBaoCao": "3",
     "TenBaoCao": "Số liệu về thông tin trực quan cấp xã",
     "CapBaoCao": 3,
+	"LuuTru": "thong_tin_truc_quan_cap_xa",
     "DinhNghiaTruong": [
         {
             "IDTruong": "MaDinhDanh",
