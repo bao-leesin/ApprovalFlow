@@ -1,4 +1,14 @@
-import { Controller, Post, Body, Get, Put, Param, Delete,Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Get,
+  Put,
+  Param,
+  Delete,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { LoaiBaoCao } from './models/LoaiBaoCao.schema';
 import { ExternalJwtGuard } from './validation/jwt-guard';
@@ -19,7 +29,11 @@ export class LoaiBaoCaoController {
   }
 
   @Get('search')
-  async search(@Query('query') query: string,@Query('page') page = 1, @Query('limit') limit = 10) {
+  async search(
+    @Query('query') query: string,
+    @Query('page') page = 1,
+    @Query('limit') limit = 10,
+  ) {
     return this.LoaiBaoCaoService.search(query, page, limit);
   }
 
@@ -37,7 +51,4 @@ export class LoaiBaoCaoController {
   async delete(@Param('id') id: string) {
     return this.LoaiBaoCaoService.delete(id);
   }
-
-
 }
-
