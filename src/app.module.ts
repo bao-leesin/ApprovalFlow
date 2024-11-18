@@ -1,7 +1,9 @@
+// System import
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER } from '@nestjs/core';
 //Khai báo controller và service
 import { LoaiBaoCaoController } from './app.controller';
 import { DynamicDataController } from './dynamic-data.controller';
@@ -10,8 +12,13 @@ import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
-
-export const schemas = [{ name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema }];
+import { Log, LogSchema } from './models/Log.schema';
+import { LogService } from './services/log.service';
+import { GlobalExceptionFilter } from './common/GlobalExceptionHandler';
+export const schemas = [
+  { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
+  { name: Log.name, schema: LogSchema }
+];
 
 @Module({
   imports: [
@@ -31,6 +38,9 @@ export const schemas = [{ name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema }];
     MongooseModule.forFeature(schemas), //Danh sách toàn bộ schema của các DV
   ],
   controllers: [LoaiBaoCaoController,DynamicDataController],
-  providers: [LoaiBaoCaoService,DynamicDataService,ReporstValidationService],
+  providers: [LoaiBaoCaoService,DynamicDataService,ReporstValidationService, LogService,{
+    provide: APP_FILTER,
+    useClass: GlobalExceptionFilter,
+  }],
 })
 export class AppModule {}
