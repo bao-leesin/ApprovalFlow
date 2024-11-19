@@ -1,12 +1,30 @@
-import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
-const {verifyToken} = require('./token.functions');
-
+const { verifyToken } = require('./token.functions');
+import * as fs from 'fs';
+import * as path from 'path';
 @Injectable()
 export class ExternalJwtGuard implements CanActivate {
-  constructor(private readonly httpService: HttpService,private readonly configService: ConfigService) {}
+  authConfig: object;
+
+  constructor(
+    private readonly httpService: HttpService,
+    private readonly configService: ConfigService,
+  ) {
+    // Đọc config của authen từ đường dẫn trong env
+    const configPath = this.configService.get<string>(
+      'AUTHENTICATION_CONFIG_PATH',
+    );
+    const authConfigString = fs.readFileSync(path.resolve(configPath), 'utf-8');
+    this.authConfig = JSON.parse(authConfigString);
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -14,35 +32,32 @@ export class ExternalJwtGuard implements CanActivate {
     if (!authHeader) {
       throw new UnauthorizedException('Authorization header is missing');
     }
-    try {
-      //1. Verify token từ service khác
-      // Gửi request tới service khác để kiểm tra token
+
+    if (this.authConfig['AuthenticationOption'] === 'AuthenticationService') {
+      // 1. Verify token from another service
       const response = await firstValueFrom(
         this.httpService.post(
-            this.configService.get<string>('VALIDATION_TOKEN_URL'),        
-            {}, //Body rỗng
+          this.authConfig['TokenValidationURl'],
+          {},
           {
             headers: { Authorization: authHeader },
           },
         ),
       );
-      //Kiểm tra trạng thái trả về { status === 1 }
+      // Check response status { status === 1 }
       if (response.data.status === 1) {
         return true;
       } else {
         throw new UnauthorizedException('Token is not valid');
       }
-
-      //2. Verify token từ service cơ sở
-      // const result = verifyToken(authHeader);
-      // if (result.valid) {
-      //   return true;
-      // } else {
-      //   throw new UnauthorizedException(result.error);        
-      // }
-    } catch (error) {
-      throw new UnauthorizedException('Error while validating token');     
-      
+    } else if (this.authConfig['AuthenticationOption'] === 'Local') {
+      // 2. Verify token locally
+      const result = verifyToken(authHeader, this.authConfig['SecretKey']);
+      if (result.valid) {
+        return true;
+      } else {
+        throw new UnauthorizedException(result.error);
+      }
     }
   }
 }
