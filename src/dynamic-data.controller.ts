@@ -1,10 +1,22 @@
-import { Controller, Post, Body, Param, Get, Query, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Param,
+  Get,
+  Query,
+  Delete,
+} from '@nestjs/common';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { DefaultResponse } from './models/DefaultResponse';
+import { UserService } from './services/external-api/external-api.service';
 
 @Controller('baocao')
 export class DynamicDataController {
-  constructor(private readonly dynamicDataService: DynamicDataService) {}
+  constructor(
+    private readonly dynamicDataService: DynamicDataService,
+    private readonly userService: UserService,
+  ) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
   @Post('insert/:idbaocao')
@@ -12,6 +24,8 @@ export class DynamicDataController {
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
   ): Promise<DefaultResponse> {
+    const userInfo = await this.userService.getFullUserInfo();
+    console.log(userInfo);
     return this.dynamicDataService.insertData(idbaocao, data);
   }
 

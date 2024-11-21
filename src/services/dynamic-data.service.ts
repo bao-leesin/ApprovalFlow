@@ -7,7 +7,7 @@ import { ReporstValidationService } from './validation.service';
 
 @Injectable()
 export class DynamicDataService {
-  constructor(@InjectConnection() private readonly connection: Connection, private readonly reportsValidationService: ReporstValidationService) {}
+  constructor(@InjectConnection() private readonly connection: Connection) {}
 
   // Hàm chèn dữ liệu mới vào một collection chỉ định
   async insertData(
@@ -76,13 +76,13 @@ export class DynamicDataService {
   // Tìm kiếm theo một trường thông tin gần đúng hoặc theo khoảng thời gian
   async search(
     collectionName: string,
-    field: string | null,        // Tên trường (hoặc null nếu tìm theo khoảng thời gian)
-    value: string | null,        // Giá trị tìm kiếm gần đúng
-    dateField: string | null,    // Tên trường ngày tháng (hoặc null nếu không tìm theo ngày tháng)
-    startDate: Date | null,      // Ngày bắt đầu (hoặc null nếu không tìm theo ngày)
-    endDate: Date | null,        // Ngày kết thúc (hoặc null nếu không tìm theo ngày)
-    page: number = 1,            // Số trang
-    limit: number = 10           // Số lượng tài liệu mỗi trang
+    field: string | null, // Tên trường (hoặc null nếu tìm theo khoảng thời gian)
+    value: string | null, // Giá trị tìm kiếm gần đúng
+    dateField: string | null, // Tên trường ngày tháng (hoặc null nếu không tìm theo ngày tháng)
+    startDate: Date | null, // Ngày bắt đầu (hoặc null nếu không tìm theo ngày)
+    endDate: Date | null, // Ngày kết thúc (hoặc null nếu không tìm theo ngày)
+    page: number = 1, // Số trang
+    limit: number = 10, // Số lượng tài liệu mỗi trang
   ): Promise<DefaultResponse> {
     try {
       const collection = this.connection.collection(collectionName);
@@ -97,7 +97,11 @@ export class DynamicDataService {
           $lte: endDate,
         };
       }
-      const data = await collection.find(query).skip(skip).limit(limit).toArray();
+      const data = await collection
+        .find(query)
+        .skip(skip)
+        .limit(limit)
+        .toArray();
       // Trả về kết quả tìm kiếm
       return DefaultResponse.success(`Tìm thấy ${data.length} bản ghi`);
     } catch (error) {

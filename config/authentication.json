@@ -1,5 +1,0 @@
-{
-  "AuthenticationOption": "Local",
-  "TokenValidationURl": "http://118.107.77.104:8090/oauth/user-check-token",
-  "SecretKey": "qwertyuiopasdfghjklzxcvbnm123456"
-}

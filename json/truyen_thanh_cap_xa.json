@@ -14,26 +14,6 @@
       }
     },
     {
-      "IDTruong": "Quy",
-      "TenTruong": "Quý",
-      "LoaiGiaTri": "number",
-      "Cap": 1,
-      "QuyLuat": {
-        "greaterThan": 0,
-        "notNull": true
-      }
-    },
-    {
-      "IDTruong": "Nam",
-      "TenTruong": "Năm",
-      "LoaiGiaTri": "number",
-      "Cap": 1,
-      "QuyLuat": {
-        "greaterThan": 0,
-        "notNull": true
-      }
-    },
-    {
       "IDTruong": "TenDonViHanhChinh",
       "TenTruong": "Tên đơn vị hành chính",
       "LoaiGiaTri": "string",
@@ -171,6 +151,29 @@
         "greaterThanOrEqual": 0
       }
     },
+
+//    Trường tự sinh dưới BE
+
+    {
+      "IDTruong": "Quy",
+      "TenTruong": "Quý",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "greaterThan": 0,
+        "notNull": true
+      }
+    },
+    {
+      "IDTruong": "Nam",
+      "TenTruong": "Năm",
+      "LoaiGiaTri": "number",
+      "Cap": 1,
+      "QuyLuat": {
+        "greaterThan": 0,
+        "notNull": true
+      }
+    },
     {
       "IDTruong": "AdUnitLevel1",
       "TenTruong": "Ad Unit Level 1",
@@ -264,6 +267,7 @@
         "notNull": true
       }
     }
+
   ],
   "TrangThaiBaoCao": 1
 }
