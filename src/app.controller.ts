@@ -30,11 +30,13 @@ export class LoaiBaoCaoController {
 
   @Get('search')
   async search(
-    @Query('query') query: string,
+    @Query('TenBaoCao') TenBaoCao: string,
+    @Query('CapBaoCao') CapBaoCao: number,
+    @Query('TrangThaiBaoCao') TrangThaiBaoCao: number,
     @Query('page') page = 1,
     @Query('limit') limit = 10,
   ) {
-    return this.LoaiBaoCaoService.search(query, page, limit);
+    return this.LoaiBaoCaoService.search(TenBaoCao, CapBaoCao, TrangThaiBaoCao, page, limit);
   }
 
   @Get(':id')
