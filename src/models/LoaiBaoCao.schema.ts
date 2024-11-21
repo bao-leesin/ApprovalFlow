@@ -83,6 +83,10 @@ class TruongThongTin {
   @Prop({ type: QuyLuat, required: true })
   @ApiPropertyOptional({description: 'Quy luật nhập dữ liệu',  type: QuyLuat })
   QuyLuat: QuyLuat;
+
+  @Prop({ type: Number, required: true })
+  @ApiPropertyOptional({description: 'Thứ tự hiển thị',  type: Number })
+  ViTri: number;
 }
 
 @Schema({collection: 'report_structure'})
