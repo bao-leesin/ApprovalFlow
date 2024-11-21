@@ -11,7 +11,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 1
         },
         {
             "IDTruong": "Quy",
@@ -21,7 +22,8 @@
             "QuyLuat": {
                 "notNull": true,
                 "greaterThan": 0
-            }
+            },
+            "ViTri": 2
         },
         {
             "IDTruong": "Nam",
@@ -31,7 +33,8 @@
             "QuyLuat": {
                 "notNull": true,
                 "greaterThan": 0
-            }
+            },
+            "ViTri": 3
         },
         {
             "IDTruong": "TenDonViHanhChinh",
@@ -40,7 +43,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 4
         },
         {
             "IDTruong": "ThietBiKyThuat",
@@ -49,7 +53,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 5
         },
         {
             "IDTruong": "SoMayTinh",
@@ -60,7 +65,8 @@
                 "parentId": "ThietBiKyThuat",
                 "default": 0,
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 1
         },
         {
             "IDTruong": "SoMayQuay",
@@ -70,7 +76,8 @@
             "QuyLuat": {
                 "parentId": "ThietBiKyThuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 2
         },
         {
             "IDTruong": "SoMayThuAm",
@@ -80,7 +87,8 @@
             "QuyLuat": {
                 "parentId": "ThietBiKyThuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 3
         },
         {
             "IDTruong": "SoMayAnh",
@@ -90,7 +98,8 @@
             "QuyLuat": {
                 "parentId": "ThietBiKyThuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 4
         },
         {
             "IDTruong": "SoPhanMemTruyenHinh",
@@ -100,7 +109,8 @@
             "QuyLuat": {
                 "parentId": "ThietBiKyThuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 5
         },
         {
             "IDTruong": "SoPhanMemPhatThanh",
@@ -110,7 +120,8 @@
             "QuyLuat": {
                 "parentId": "ThietBiKyThuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 6
         },
         {
             "IDTruong": "NhanLuc",
@@ -119,7 +130,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 6
         },
         {
             "IDTruong": "TongNhanSu",
@@ -129,7 +141,8 @@
             "QuyLuat": {
                 "parentId": "NhanLuc",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 1
         },
         {
             "IDTruong": "NhanSuNoiDung",
@@ -139,7 +152,8 @@
             "QuyLuat": {
                 "parentId": "NhanLuc",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 2
         },
         {
             "IDTruong": "NhanSuKyThuat",
@@ -149,7 +163,8 @@
             "QuyLuat": {
                 "parentId": "NhanLuc",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 3
         },
         {
             "IDTruong": "NhanSuKhac",
@@ -159,7 +174,8 @@
             "QuyLuat": {
                 "parentId": "NhanLuc",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 4
         },
         {
             "IDTruong": "NoiDungTuSanXuat",
@@ -168,7 +184,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 7
         },
         {
             "IDTruong": "SoChuongTrinhPhatThanh",
@@ -178,7 +195,8 @@
             "QuyLuat": {
                 "parentId": "NoiDungTuSanXuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 1
         },
         {
             "IDTruong": "SoChuongTrinhTruyenHinh",
@@ -188,7 +206,8 @@
             "QuyLuat": {
                 "parentId": "NoiDungTuSanXuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 2
         },
         {
             "IDTruong": "SoSanPhamDaPhuongTien",
@@ -198,7 +217,8 @@
             "QuyLuat": {
                 "parentId": "NoiDungTuSanXuat",
                 "greaterThanOrEqual": 0
-            }
+            },
+            "ViTri": 3
         },
         {
             "IDTruong": "AdUnitLevel1",
@@ -207,7 +227,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 8
         },
         {
             "IDTruong": "AdUnitLevel2",
@@ -216,7 +237,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 9
         },
         {
             "IDTruong": "AdUnitLevel3",
@@ -225,7 +247,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 10
         },
         {
             "IDTruong": "NguoiTao",
@@ -234,7 +257,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 11
         },
         {
             "IDTruong": "NgayTao",
@@ -243,7 +267,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 12
         },
         {
             "IDTruong": "CodeLevel1",
@@ -253,7 +278,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 13
         },
         {
             "IDTruong": "CodeLevel2",
@@ -263,7 +289,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 14
         },
         {
             "IDTruong": "CodeLevel3",
@@ -273,7 +300,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 15
         },
         {
             "IDTruong": "Status",
@@ -282,7 +310,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 16
         },
         {
             "IDTruong": "Version",
@@ -291,7 +320,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 17
         }
     ],
     "TrangThaiBaoCao": 1
