@@ -4,7 +4,6 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
-import { REQUEST } from '@nestjs/core';
 //Khai báo controller và service
 import { LoaiBaoCaoController } from './app.controller';
 import { DynamicDataController } from './dynamic-data.controller';
@@ -45,6 +44,7 @@ export const schemas = [
     DynamicDataService,
     ReporstValidationService,
     LogService,
+    UserService,
     {
       provide: APP_FILTER,
       useClass: GlobalExceptionFilter,

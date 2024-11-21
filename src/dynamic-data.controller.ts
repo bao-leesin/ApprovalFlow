@@ -6,10 +6,12 @@ import {
   Get,
   Query,
   Delete,
+  Req,
 } from '@nestjs/common';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { DefaultResponse } from './models/DefaultResponse';
 import { UserService } from './services/external-api/external-api.service';
+import { Request } from 'express';
 
 @Controller('baocao')
 export class DynamicDataController {
@@ -23,10 +25,9 @@ export class DynamicDataController {
   async insertData(
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
+    @Req() request: Request,
   ): Promise<DefaultResponse> {
-    const userInfo = await this.userService.getFullUserInfo();
-    console.log(userInfo);
-    return this.dynamicDataService.insertData(idbaocao, data);
+    return new DefaultResponse();
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định
