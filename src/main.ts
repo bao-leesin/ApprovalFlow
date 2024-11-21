@@ -7,13 +7,12 @@ async function bootstrap() {
   // Cấu hình Swagger
   const config = new DocumentBuilder()
     .setTitle('API Báo cáo động')
-    .setDescription('Mô tả các API sử dụng cho báo cáo động')
-    .setVersion('1.0')
-    .addTag('api') 
+    .setDescription('Các API sử dụng cho báo cáo động')
+    .setVersion('1.0')    
     .addBearerAuth()
     .build();
     const document = SwaggerModule.createDocument(app, config);
-    SwaggerModule.setup('api', app, document); // Swagger sẽ có tại route /api   
+    SwaggerModule.setup('swagger', app, document); // Swagger sẽ có tại route /api   
   await app.listen(3400);
 }
 bootstrap();

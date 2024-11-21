@@ -12,8 +12,11 @@ import {
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { LoaiBaoCao } from './models/LoaiBaoCao.schema';
 import { ExternalJwtGuard } from './validation/jwt-guard';
+import { ApiBearerAuth, ApiTags, ApiOperation, ApiQuery, ApiParam } from '@nestjs/swagger';
 
 @UseGuards(ExternalJwtGuard)
+@ApiBearerAuth()
+@ApiTags('Quản lý loại báo cáo')
 @Controller('baocao/loaibaocao')
 export class LoaiBaoCaoController {
   constructor(private readonly LoaiBaoCaoService: LoaiBaoCaoService) {}
@@ -29,6 +32,12 @@ export class LoaiBaoCaoController {
   }
 
   @Get('search')
+  @ApiOperation({ summary: 'Tìm kiếm loại báo cáo', description: 'Tìm kiếm loại báo cáo theo tên báo cáo, cấp báo cáo và trạng thái báo cáo' })
+  @ApiQuery({ name: 'TenBaoCao', required: false, type: String, description: 'Truyền vào tên báo cáo' })
+  @ApiQuery({ name: 'CapBaoCao', required: false, type: Number, description: 'Truyên vào cấp của báo cáo (1,2,3)' })
+  @ApiQuery({ name: 'TrangThaiBaoCao', required: false, type: Number, description: 'Truyền vào trạng thái báo cáo (ApDung = 1,  KhongApDung = 0,  Huy = -1)' })
+  @ApiQuery({ name: 'page', required: false, type: Number, description: 'Truyền vào phân trang hiện tại' })
+  @ApiQuery({ name: 'limit', required: false, type: Number, description: 'Truyền vào số lượng phần tử của trang' })
   async search(
     @Query('TenBaoCao') TenBaoCao: string,
     @Query('CapBaoCao') CapBaoCao: number,
@@ -40,16 +49,19 @@ export class LoaiBaoCaoController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', required: true, type: String, description: 'Truyền vào id của bản ghi lưu trong mongodb' })
   async findOne(@Param('id') id: string) {
     return this.LoaiBaoCaoService.findOne(id);
   }
 
   @Put('update/:id')
+  @ApiParam({ name: 'id', required: true, type: String, description: 'Truyền vào id của bản ghi lưu trong mongodb' })
   async update(@Param('id') id: string, @Body() LoaiBaoCao: LoaiBaoCao) {
     return this.LoaiBaoCaoService.update(id, LoaiBaoCao);
   }
 
   @Delete('delete/:id')
+  @ApiParam({ name: 'id', required: true, type: String, description: 'Truyền vào id của bản ghi lưu trong mongodb' })
   async delete(@Param('id') id: string) {
     return this.LoaiBaoCaoService.delete(id);
   }
