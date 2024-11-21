@@ -8,8 +8,7 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 const { verifyToken } = require('./token.functions');
-import * as fs from 'fs';
-import * as path from 'path';
+
 @Injectable()
 export class ExternalJwtGuard implements CanActivate {
   authConfig: object;
@@ -18,12 +17,9 @@ export class ExternalJwtGuard implements CanActivate {
     private readonly httpService: HttpService,
     private readonly configService: ConfigService,
   ) {
-    // Đọc config của authen từ đường dẫn trong env
-    const configPath = this.configService.get<string>(
-      'AUTHENTICATION_CONFIG_PATH',
+    this.authConfig = JSON.parse(
+      this.configService.get<string>('AUTHENTICATION_CONFIG'),
     );
-    const authConfigString = fs.readFileSync(path.resolve(configPath), 'utf-8');
-    this.authConfig = JSON.parse(authConfigString);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
