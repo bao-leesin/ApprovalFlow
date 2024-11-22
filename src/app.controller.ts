@@ -43,7 +43,6 @@ export class LoaiBaoCaoController {
     @Query('limit') limit = 10,
   ): Promise<DefaultResponse> {
     const data = await this.LoaiBaoCaoService.findAll(page, limit);
-    console.log(data);
     return DefaultResponse.success(data);
   }
 
