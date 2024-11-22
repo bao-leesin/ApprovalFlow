@@ -12,6 +12,7 @@ import {
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { LoaiBaoCao } from './models/LoaiBaoCao.schema';
 import { ExternalJwtGuard } from './validation/jwt-guard';
+import { DefaultResponse } from './models/DefaultResponse';
 
 @UseGuards(ExternalJwtGuard)
 @Controller('baocao/loaibaocao')
@@ -19,13 +20,22 @@ export class LoaiBaoCaoController {
   constructor(private readonly LoaiBaoCaoService: LoaiBaoCaoService) {}
 
   @Post('add')
-  async addLoaiBaoCao(@Body() LoaiBaoCao: LoaiBaoCao) {
-    return this.LoaiBaoCaoService.create(LoaiBaoCao);
+  async addLoaiBaoCao(
+    @Body() LoaiBaoCao: LoaiBaoCao,
+  ): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.create(LoaiBaoCao);
+    console.log(data);
+    return DefaultResponse.success('Thêm mới thành công');
   }
 
   @Get('all')
-  async findAll(@Query('page') page = 1, @Query('limit') limit = 10) {
-    return this.LoaiBaoCaoService.findAll(page, limit);
+  async findAll(
+    @Query('page') page = 1,
+    @Query('limit') limit = 10,
+  ): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.findAll(page, limit);
+    console.log(data);
+    return DefaultResponse.success(data);
   }
 
   @Get('search')
@@ -33,22 +43,31 @@ export class LoaiBaoCaoController {
     @Query('query') query: string,
     @Query('page') page = 1,
     @Query('limit') limit = 10,
-  ) {
-    return this.LoaiBaoCaoService.search(query, page, limit);
+  ): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.search(query, page, limit);
+    return DefaultResponse.success(data);
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
-    return this.LoaiBaoCaoService.findOne(id);
+  async findOne(@Param('id') id: string): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.findOne(id);
+    return DefaultResponse.success(data);
   }
 
   @Put('update/:id')
-  async update(@Param('id') id: string, @Body() LoaiBaoCao: LoaiBaoCao) {
-    return this.LoaiBaoCaoService.update(id, LoaiBaoCao);
+  async update(
+    @Param('id') id: string,
+    @Body() LoaiBaoCao: LoaiBaoCao,
+  ): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.update(id, LoaiBaoCao);
+    console.log(data);
+    return DefaultResponse.success('Cập nhật thành công');
   }
 
   @Delete('delete/:id')
-  async delete(@Param('id') id: string) {
-    return this.LoaiBaoCaoService.delete(id);
+  async delete(@Param('id') id: string): Promise<DefaultResponse> {
+    const data = await this.LoaiBaoCaoService.delete(id);
+    console.log(data);
+    return DefaultResponse.success('Xóa thành công');
   }
 }
