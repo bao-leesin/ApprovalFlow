@@ -16,6 +16,7 @@ import { Log, LogSchema } from './models/Log.schema';
 import { LogService } from './services/log.service';
 import { GlobalExceptionFilter } from './common/GlobalExceptionHandler';
 import { UserService } from './services/external-api/external-api.service';
+import { DonViHanhChinhService } from './services/don-vi-hanh-chinh/don-vi-hanh-chinh.service';
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
   { name: Log.name, schema: LogSchema },
@@ -49,6 +50,7 @@ export const schemas = [
       provide: APP_FILTER,
       useClass: GlobalExceptionFilter,
     },
+    DonViHanhChinhService,
   ],
 })
 export class AppModule {}
