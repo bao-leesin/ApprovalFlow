@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { LoaiBaoCao } from '../models/LoaiBaoCao.schema';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
+import { DefaultResponse } from '../models/DefaultResponse';
 
 @Injectable()
 export class LoaiBaoCaoService {
@@ -16,7 +17,7 @@ export class LoaiBaoCaoService {
     return newLoaiBaoCao.save();
   }
 
-  // Lấy tất cả các loại báo cáo với phân trang
+  // Lấy tất cả loại báo cáo với phân trang
   async findAll(
     page: number = 1,
     limit: number = 10,
@@ -41,9 +42,11 @@ export class LoaiBaoCaoService {
     };
   }
 
-  // Tìm kiếm loại báo cáo theo chuỗi truy vấn
+  // Tìm kiếm loại báo cáo theo chuỗi query
   async search(
-    query: string,
+    TenBaoCao: string | null,
+    CapBaoCao: number | null,
+    TrangThaiBaoCao: number | null,
     page: number = 1,
     limit: number = 10,
   ): Promise<{
@@ -52,14 +55,24 @@ export class LoaiBaoCaoService {
     page: number;
     last_page: number;
   }> {
-    const regex = new RegExp(query, 'i'); // Tạo regex để tìm kiếm không phân biệt chữ hoa chữ thường
     const skip = (page - 1) * limit;
-    const total = await this.LoaiBaoCaoModel.countDocuments({
-      $or: [{ TenBaoCao: regex }],
-    });
-    const LoaiBaoCaos = await this.LoaiBaoCaoModel.find({
-      $or: [{ TenBaoCao: regex }],
-    })
+    // Xây dựng điều kiện tìm kiếm
+    const filter: any = {};
+    if (TenBaoCao) {
+      const regex = new RegExp(TenBaoCao, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
+      filter.$or = [{ TenBaoCao: regex }];
+    }
+    if (CapBaoCao !== null && CapBaoCao !== undefined) {
+      filter.CapBaoCao = CapBaoCao;
+    }
+    if (TrangThaiBaoCao !== null && TrangThaiBaoCao !== undefined) {
+      filter.TrangThaiBaoCao = TrangThaiBaoCao;
+    }
+    // Tính tổng số kết quả
+    const total = await this.LoaiBaoCaoModel.countDocuments(filter);
+
+    // Lấy danh sách kết quả
+    const LoaiBaoCaos = await this.LoaiBaoCaoModel.find(filter)
       .skip(skip)
       .limit(limit)
       .exec();

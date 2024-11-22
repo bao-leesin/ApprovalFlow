@@ -1,13 +1,20 @@
-import { Controller, Post, Body, Param, Get, Query, Delete } from '@nestjs/common';
+import { Controller, Post, Body, Param, Get, Query, Delete,UseGuards } from '@nestjs/common';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { DefaultResponse } from './models/DefaultResponse';
+import { ExternalJwtGuard } from './validation/jwt-guard';
+import { ApiBearerAuth, ApiTags, ApiOperation, ApiParam, ApiBody } from '@nestjs/swagger';
 
+@UseGuards(ExternalJwtGuard)
+@ApiBearerAuth()
+@ApiTags('Cập nhật báo cáo')
 @Controller('baocao')
 export class DynamicDataController {
   constructor(private readonly dynamicDataService: DynamicDataService) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
   @Post('insert/:idbaocao')
+  @ApiParam({ name: 'idbaocao', required: false, type: Number, description: 'Truyền vào ID của loại báo cáo' })
+  @ApiBody({ type: Object, description: 'Dữ liệu báo cáo cần nhật' })
   async insertData(
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
@@ -17,6 +24,9 @@ export class DynamicDataController {
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định
   @Post('update/:idbaocao/:id')
+  @ApiParam({ name: 'idbaocao', required: false, type: Number, description: 'Truyền vào ID của loại báo cáo' })
+  @ApiParam({ name: 'id', required: false, type: Number, description: 'Truyền vào id của phần tử báo cáo cần cập nhật' })
+  @ApiBody({ type: Object, description: 'Dữ liệu báo cáo cần nhật' })
   async updateData(
     @Param('idbaocao') idbaocao: string,
     @Param('id') id: string,

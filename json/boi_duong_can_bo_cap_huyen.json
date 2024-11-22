@@ -11,7 +11,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 1
         },
         {
             "IDTruong": "Quy",
@@ -21,7 +22,8 @@
             "QuyLuat": {
                 "notNull": true,
                 "greaterThan": 0
-            }
+            },
+            "ViTri": 2
         },
         {
             "IDTruong": "Nam",
@@ -31,7 +33,8 @@
             "QuyLuat": {
                 "notNull": true,
                 "greaterThan": 0
-            }
+            },
+            "ViTri": 3
         },
         {
             "IDTruong": "TenDonViHanhChinh",
@@ -40,7 +43,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 4
         },
         {
             "IDTruong": "CanBoBoiDuong",
@@ -50,7 +54,8 @@
             "QuyLuat": {
                 "greaterThanOrEqual": 0,
                 "notNull": true
-            }
+            },
+            "ViTri": 5
         },
         {
             "IDTruong": "GhiChu",
@@ -60,7 +65,8 @@
             "QuyLuat": {
                 "notNull": false,
                 "maxLength": 500
-            }
+            },
+            "ViTri": 6
         },
         {
             "IDTruong": "AdUnitLevel1",
@@ -69,7 +75,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 7
         },
         {
             "IDTruong": "AdUnitLevel2",
@@ -78,7 +85,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 8
         },
         {
             "IDTruong": "AdUnitLevel3",
@@ -87,7 +95,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 9
         },
         {
             "IDTruong": "NguoiTao",
@@ -96,7 +105,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 10
         },
         {
             "IDTruong": "NgayTao",
@@ -105,7 +115,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 11
         },
         {
             "IDTruong": "CodeLevel1",
@@ -115,7 +126,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 12
         },
         {
             "IDTruong": "CodeLevel2",
@@ -125,7 +137,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 13
         },
         {
             "IDTruong": "CodeLevel3",
@@ -135,7 +148,8 @@
             "QuyLuat": {
                 "maxLength": 20,
                 "notNull": true
-            }
+            },
+            "ViTri": 14
         },
         {
             "IDTruong": "Status",
@@ -144,7 +158,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 15
         },
         {
             "IDTruong": "Version",
@@ -153,7 +168,8 @@
             "Cap": 1,
             "QuyLuat": {
                 "notNull": true
-            }
+            },
+            "ViTri": 16
         }
     ],
     "TrangThaiBaoCao": 1

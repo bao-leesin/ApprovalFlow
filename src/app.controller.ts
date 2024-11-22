@@ -13,8 +13,17 @@ import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { LoaiBaoCao } from './models/LoaiBaoCao.schema';
 import { ExternalJwtGuard } from './validation/jwt-guard';
 import { DefaultResponse } from './models/DefaultResponse';
+import {
+  ApiBearerAuth,
+  ApiTags,
+  ApiOperation,
+  ApiQuery,
+  ApiParam,
+} from '@nestjs/swagger';
 
 @UseGuards(ExternalJwtGuard)
+@ApiBearerAuth()
+@ApiTags('Quản lý loại báo cáo')
 @Controller('baocao/loaibaocao')
 export class LoaiBaoCaoController {
   constructor(private readonly LoaiBaoCaoService: LoaiBaoCaoService) {}
@@ -39,22 +48,78 @@ export class LoaiBaoCaoController {
   }
 
   @Get('search')
+  @ApiOperation({
+    summary: 'Tìm kiếm loại báo cáo',
+    description:
+      'Tìm kiếm loại báo cáo theo tên báo cáo, cấp báo cáo và trạng thái báo cáo',
+  })
+  @ApiQuery({
+    name: 'TenBaoCao',
+    required: false,
+    type: String,
+    description: 'Truyền vào tên báo cáo',
+  })
+  @ApiQuery({
+    name: 'CapBaoCao',
+    required: false,
+    type: Number,
+    description: 'Truyên vào cấp của báo cáo (1,2,3)',
+  })
+  @ApiQuery({
+    name: 'TrangThaiBaoCao',
+    required: false,
+    type: Number,
+    description:
+      'Truyền vào trạng thái báo cáo (ApDung = 1,  KhongApDung = 0,  Huy = -1)',
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    type: Number,
+    description: 'Truyền vào phân trang hiện tại',
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: Number,
+    description: 'Truyền vào số lượng phần tử của trang',
+  })
   async search(
-    @Query('query') query: string,
+    @Query('TenBaoCao') TenBaoCao: string,
+    @Query('CapBaoCao') CapBaoCao: number,
+    @Query('TrangThaiBaoCao') TrangThaiBaoCao: number,
     @Query('page') page = 1,
     @Query('limit') limit = 10,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.search(query, page, limit);
+    const data = await this.LoaiBaoCaoService.search(
+      TenBaoCao,
+      CapBaoCao,
+      TrangThaiBaoCao,
+      page,
+      limit,
+    );
     return DefaultResponse.success(data);
   }
 
   @Get(':id')
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    description: 'Truyền vào id của bản ghi lưu trong mongodb',
+  })
   async findOne(@Param('id') id: string): Promise<DefaultResponse> {
     const data = await this.LoaiBaoCaoService.findOne(id);
     return DefaultResponse.success(data);
   }
 
   @Put('update/:id')
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    description: 'Truyền vào id của bản ghi lưu trong mongodb',
+  })
   async update(
     @Param('id') id: string,
     @Body() LoaiBaoCao: LoaiBaoCao,
@@ -65,6 +130,12 @@ export class LoaiBaoCaoController {
   }
 
   @Delete('delete/:id')
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    description: 'Truyền vào id của bản ghi lưu trong mongodb',
+  })
   async delete(@Param('id') id: string): Promise<DefaultResponse> {
     const data = await this.LoaiBaoCaoService.delete(id);
     console.log(data);
