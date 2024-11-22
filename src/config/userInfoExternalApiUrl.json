@@ -1,0 +1,7 @@
+{
+  "DomainApi": "https://api-staging.thongtinnguon.vn",
+  "UserInfo": "/api/User/info",
+  "UserPermissions": "/api/User/Permissions",
+  "Site": "/api/site",
+  "Sitemap": "/api/sitemap?SiteId="
+}
