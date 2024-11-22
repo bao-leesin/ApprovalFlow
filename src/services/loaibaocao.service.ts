@@ -12,17 +12,21 @@ export class LoaiBaoCaoService {
   ) {}
 
   // Tạo mới loại báo cáo
-  async create(LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
+  async create(LoaiBaoCao: LoaiBaoCao): Promise<LoaiBaoCao> {
     const newLoaiBaoCao = new this.LoaiBaoCaoModel(LoaiBaoCao);
-    await newLoaiBaoCao.save();
-    return DefaultResponse.success('Thêm mới thành công');
+    return newLoaiBaoCao.save();
   }
 
   // Lấy tất cả loại báo cáo với phân trang
   async findAll(
     page: number = 1,
     limit: number = 10,
-  ): Promise<DefaultResponse> {
+  ): Promise<{
+    data: LoaiBaoCao[];
+    total: number;
+    page: number;
+    last_page: number;
+  }> {
     const skip = (page - 1) * limit;
     const total = await this.LoaiBaoCaoModel.countDocuments();
     const LoaiBaoCaos = await this.LoaiBaoCaoModel.find()
@@ -30,69 +34,71 @@ export class LoaiBaoCaoService {
       .limit(limit)
       .exec();
 
-    return DefaultResponse.success({
+    return {
       data: LoaiBaoCaos,
       total: total,
       page: page,
       last_page: Math.ceil(total / limit),
-    });
+    };
   }
 
   // Tìm kiếm loại báo cáo theo chuỗi query
   async search(
-    query: string,
+    TenBaoCao: string | null,
+    CapBaoCao: number | null,
+    TrangThaiBaoCao: number | null,
     page: number = 1,
     limit: number = 10,
-  ): Promise<DefaultResponse> {
-    const regex = new RegExp(query, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
+  ): Promise<{
+    data: LoaiBaoCao[];
+    total: number;
+    page: number;
+    last_page: number;
+  }> {
     const skip = (page - 1) * limit;
-    const total = await this.LoaiBaoCaoModel.countDocuments({
-      $or: [{ TenBaoCao: regex }],
-    });
-    const LoaiBaoCaos = await this.LoaiBaoCaoModel.find({
-      $or: [{ TenBaoCao: regex }],
-    })
+    // Xây dựng điều kiện tìm kiếm
+    const filter: any = {};
+    if (TenBaoCao) {
+      const regex = new RegExp(TenBaoCao, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
+      filter.$or = [{ TenBaoCao: regex }];
+    }
+    if (CapBaoCao !== null && CapBaoCao !== undefined) {
+      filter.CapBaoCao = CapBaoCao;
+    }
+    if (TrangThaiBaoCao !== null && TrangThaiBaoCao !== undefined) {
+      filter.TrangThaiBaoCao = TrangThaiBaoCao;
+    }
+    // Tính tổng số kết quả
+    const total = await this.LoaiBaoCaoModel.countDocuments(filter);
+
+    // Lấy danh sách kết quả
+    const LoaiBaoCaos = await this.LoaiBaoCaoModel.find(filter)
       .skip(skip)
       .limit(limit)
       .exec();
 
-    return DefaultResponse.success({
+    return {
       data: LoaiBaoCaos,
       total: total,
       page: page,
       last_page: Math.ceil(total / limit),
-    });
+    };
   }
 
   // Tìm loại báo cáo theo ID
-  async findOne(id: string): Promise<DefaultResponse> {
-    const loaiBaoCao = await this.LoaiBaoCaoModel.findById(id).exec();
-    if (!loaiBaoCao) {
-      return DefaultResponse.failure('Không tìm thấy đối tượng');
-    }
-    return DefaultResponse.success(loaiBaoCao);
+  async findOne(id: string): Promise<LoaiBaoCao | null> {
+    return this.LoaiBaoCaoModel.findById(id).exec();
   }
 
   // Cập nhật loại báo cáo theo ID
-  async update(id: string, LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
-    const updatedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndUpdate(
-      id,
-      LoaiBaoCao,
-      { new: true },
-    ).exec();
-    if (!updatedLoaiBaoCao) {
-      return DefaultResponse.failure('Cập nhật không thành công');
-    }
-    return DefaultResponse.success(updatedLoaiBaoCao);
+  async update(id: string, LoaiBaoCao: LoaiBaoCao): Promise<LoaiBaoCao | null> {
+    return this.LoaiBaoCaoModel.findByIdAndUpdate(id, LoaiBaoCao, {
+      new: true,
+    }).exec();
   }
 
   // Xóa loại báo cáo theo ID
-  async delete(id: string): Promise<DefaultResponse> {
-    const deletedLoaiBaoCao =
-      await this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
-    if (!deletedLoaiBaoCao) {
-      return DefaultResponse.failure('Xóa đối tượng không thành công');
-    }
-    return DefaultResponse.success('Xóa đối tượng thành công');
+  async delete(id: string): Promise<LoaiBaoCao | null> {
+    return this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
   }
 }
