@@ -1,9 +1,6 @@
-export function getYearAndQuarter(date: Date): {
-  year: number;
-  quarter: number;
-} {
-  const year = date.getFullYear();
-  const month = date.getMonth(); // getMonth() returns 0-11
-  const quarter = Math.floor(month / 3) + 1;
-  return { year, quarter };
-}
+export const timeHelper = {
+  getYear: (date: Date): number => date.getFullYear(),
+  getMonth: (date: Date): number => date.getMonth(),
+  getDay: (date: Date): number => date.getDate(),
+  getQuarter: (date: Date): number => Math.floor(date.getMonth() / 3) + 1,
+};

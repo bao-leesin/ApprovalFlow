@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { DonViHanhChinh } from '../../models/DonViHanhChinh.schema';
+import { DonViHanhChinh } from '../models/DonViHanhChinh.schema';
+import { InjectModel } from '@nestjs/mongoose';
 
 @Injectable()
 export class DonViHanhChinhService {

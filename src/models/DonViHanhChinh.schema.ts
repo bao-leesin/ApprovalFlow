@@ -1,7 +1,7 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
-@Schema({ collection: 'administrative_units' })
+@Schema({ collection: 'danh_sach_don_vi_hanh_chinh', id: true })
 export class DonViHanhChinh extends Document {
   @Prop({ required: true })
   MaDinhDanh: string;

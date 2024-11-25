@@ -10,16 +10,29 @@ import { DynamicDataController } from './dynamic-data.controller';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
+import { UserService } from './services/external-api.service';
+import { DonViHanhChinhService } from './services/don-vi-hanh-chinh.service';
+import { BaocaoDataService } from './services/baocao-data.service';
+import { GlobalExceptionFilter } from './common/GlobalExceptionHandler';
+import { LogService } from './services/log.service';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
-import { Log, LogSchema } from './models/Log.schema';
-import { LogService } from './services/log.service';
-import { GlobalExceptionFilter } from './common/GlobalExceptionHandler';
-import { UserService } from './services/external-api/external-api.service';
-import { DonViHanhChinhService } from './services/don-vi-hanh-chinh/don-vi-hanh-chinh.service';
+import {
+  ExceptionLog,
+  ReportDataLog,
+  LogSchema,
+  ReportDataLogSchema,
+} from './models/Log.schema';
+import {
+  DonViHanhChinh,
+  DonViHanhChinhSchema,
+} from './models/DonViHanhChinh.schema';
+
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
-  { name: Log.name, schema: LogSchema },
+  { name: ExceptionLog.name, schema: LogSchema },
+  { name: DonViHanhChinh.name, schema: DonViHanhChinhSchema },
+  { name: ReportDataLog.name, schema: ReportDataLogSchema },
 ];
 
 @Module({
@@ -42,15 +55,16 @@ export const schemas = [
   controllers: [LoaiBaoCaoController, DynamicDataController],
   providers: [
     LoaiBaoCaoService,
+    BaocaoDataService,
     DynamicDataService,
     ReporstValidationService,
+    DonViHanhChinhService,
     LogService,
     UserService,
     {
       provide: APP_FILTER,
       useClass: GlobalExceptionFilter,
     },
-    DonViHanhChinhService,
   ],
 })
 export class AppModule {}

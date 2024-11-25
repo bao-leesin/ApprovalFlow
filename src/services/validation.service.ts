@@ -29,27 +29,32 @@ export class ReporstValidationService {
   async getCollectionName(IDbaocao: string) {
     const db = await this.connectToDatabase();
     const collection = db.collection('report_structure');
-    const document = await collection.findOne({ IDBaoCao: IDbaocao }) as any;
-    if(document && document.LuuTru){
+    const document = (await collection.findOne({ IDBaoCao: IDbaocao })) as any;
+    if (document && document.LuuTru) {
       return document.LuuTru;
-    }else{
-      return "";
+    } else {
+      return '';
     }
   }
 
   // Hàm validate chính
-  async validateData(IDbaocao: string, jsonData: any): Promise<DefaultResponse> {
+  async validateData(
+    IDbaocao: string,
+    jsonData: any,
+  ): Promise<DefaultResponse> {
     const reportStructure = await this.getReportStructure(IDbaocao);
-    console.log(reportStructure);
-    const fieldDefinitions = reportStructure.DinhNghiaTruong;        
+    const fieldDefinitions = reportStructure.DinhNghiaTruong;
     const collectionName = reportStructure.LuuTru;
 
     if (!fieldDefinitions || !collectionName) {
-      return DefaultResponse.error("Không tìm thấy cấu trúc dữ liệu tương ứng","");
+      return DefaultResponse.error(
+        'Không tìm thấy cấu trúc dữ liệu tương ứng',
+        '',
+      );
     }
 
     const validationErrors = [];
-    fieldDefinitions.forEach(field => {
+    fieldDefinitions.forEach((field) => {
       const { IDTruong, QuyLuat, Cap } = field;
       let value = null;
 
@@ -60,7 +65,11 @@ export class ReporstValidationService {
 
       // Nếu Cap >= 2, cần tìm theo chuỗi parentId
       if (Cap >= 2) {
-        value = this.getNestedValueFromParent(jsonData, fieldDefinitions, IDTruong);
+        value = this.getNestedValueFromParent(
+          jsonData,
+          fieldDefinitions,
+          IDTruong,
+        );
       }
 
       // Validate quy luật của trường
@@ -73,31 +82,43 @@ export class ReporstValidationService {
       if (QuyLuat.total) {
         let tong = 0;
         for (let truong of QuyLuat.total) {
-          const nestedValue = this.getNestedValueFromParent(jsonData, fieldDefinitions, truong);
+          const nestedValue = this.getNestedValueFromParent(
+            jsonData,
+            fieldDefinitions,
+            truong,
+          );
           if (!isNaN(nestedValue)) {
             tong += Number(nestedValue);
           }
         }
         if (Number(value) !== tong) {
-          validationErrors.push(`${field.TenTruong}: Tổng không khớp, giá trị tính được là ${tong}`);
+          validationErrors.push(
+            `${field.TenTruong}: Tổng không khớp, giá trị tính được là ${tong}`,
+          );
         }
       }
     });
 
-    return validationErrors.length > 0 ? DefaultResponse.failure("Cấu trúc dữ liệu chưa đạt", validationErrors) : DefaultResponse.success(collectionName);
+    return validationErrors.length > 0
+      ? DefaultResponse.failure('Cấu trúc dữ liệu chưa đạt', validationErrors)
+      : DefaultResponse.success(collectionName);
   }
 
   // Hàm truy xuất giá trị từ JSON dựa vào fieldPath
-  private getNestedValueFromParent(jsonData: any, fieldDefinitions: any, IDTruong: string) {
+  private getNestedValueFromParent(
+    jsonData: any,
+    fieldDefinitions: any,
+    IDTruong: string,
+  ) {
     let fieldPath = [];
-    let currentField = fieldDefinitions.find(f => f.IDTruong === IDTruong);
+    let currentField = fieldDefinitions.find((f) => f.IDTruong === IDTruong);
 
     // Duyệt ngược lại từ trường hiện tại đến cấp cha (nếu có)
     while (currentField) {
       fieldPath.unshift(currentField.IDTruong);
       const parentId = currentField.QuyLuat?.parentId;
       if (!parentId) break;
-      currentField = fieldDefinitions.find(f => f.IDTruong === parentId);
+      currentField = fieldDefinitions.find((f) => f.IDTruong === parentId);
     }
 
     return this.getNestedValue(jsonData, fieldPath);
@@ -119,18 +140,28 @@ export class ReporstValidationService {
   // Hàm validate trường
   private validateField(value: any, quyLuat: any): string | null {
     if (quyLuat.notNull && (value === null || value === undefined)) {
-      return "Trường này không được để trống.";
+      return 'Trường này không được để trống.';
     }
-    if (quyLuat.greaterThanOrEqual !== undefined && value < quyLuat.greaterThanOrEqual) {
+    if (
+      quyLuat.greaterThanOrEqual !== undefined &&
+      value < quyLuat.greaterThanOrEqual
+    ) {
       return `Giá trị trường phải lớn hơn hoặc bằng ${quyLuat.greaterThanOrEqual}.`;
     }
-    if (quyLuat.maxLength !== undefined && typeof value === 'string' && value.length > quyLuat.maxLength) {
+    if (
+      quyLuat.maxLength !== undefined &&
+      typeof value === 'string' &&
+      value.length > quyLuat.maxLength
+    ) {
       return `Giá trị trường không được vượt quá ${quyLuat.maxLength} ký tự.`;
     }
     if (quyLuat.option !== undefined && !quyLuat.option.includes(value)) {
       return `Giá trị không nằm trong danh sách cho phép.`;
     }
-    if (quyLuat.range !== undefined && (value < quyLuat.range.min || value > quyLuat.range.max)) {
+    if (
+      quyLuat.range !== undefined &&
+      (value < quyLuat.range.min || value > quyLuat.range.max)
+    ) {
       return `Giá trị trường phải nằm trong khoảng ${quyLuat.range.min} đến ${quyLuat.range.max}.`;
     }
     return null;

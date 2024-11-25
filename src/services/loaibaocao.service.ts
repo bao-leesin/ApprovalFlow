@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { LoaiBaoCao } from '../models/LoaiBaoCao.schema';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { DefaultResponse } from '../models/DefaultResponse';
+import { DonViHanhChinh } from '../models/DonViHanhChinh.schema';
 
 @Injectable()
 export class LoaiBaoCaoService {
@@ -100,5 +100,11 @@ export class LoaiBaoCaoService {
   // Xóa loại báo cáo theo ID
   async delete(id: string): Promise<LoaiBaoCao | null> {
     return this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
+  }
+
+  async getOneByFilter(
+    filter: Record<string, any>,
+  ): Promise<LoaiBaoCao | null> {
+    return this.LoaiBaoCaoModel.findOne(filter).exec();
   }
 }

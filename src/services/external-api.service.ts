@@ -1,6 +1,6 @@
 import { Injectable, OnModuleInit, Req, Scope, Inject } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
-import { UserInfo } from '../../models/UserInfo';
+import { UserInfo } from '../models/UserInfo';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom, map } from 'rxjs';
 import * as fs from 'fs/promises';

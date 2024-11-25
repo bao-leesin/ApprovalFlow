@@ -1,8 +1,25 @@
-import { Controller, Post, Body, Param, Get, Query, Delete,UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Param,
+  Get,
+  Query,
+  Delete,
+  UseGuards,
+} from '@nestjs/common';
 import { DynamicDataService } from './services/dynamic-data.service';
-import { DefaultResponse } from './models/DefaultResponse';
+import { DefaultResponse, ResponseStatus } from './models/DefaultResponse';
 import { ExternalJwtGuard } from './validation/jwt-guard';
-import { ApiBearerAuth, ApiTags, ApiOperation, ApiParam, ApiBody } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiTags,
+  ApiParam,
+  ApiBody,
+  ApiOperation,
+} from '@nestjs/swagger';
+import { BaocaoDataService } from './services/baocao-data.service';
+import { ReporstValidationService } from './services/validation.service';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -11,25 +28,54 @@ import { ApiBearerAuth, ApiTags, ApiOperation, ApiParam, ApiBody } from '@nestjs
 export class DynamicDataController {
   constructor(
     private readonly dynamicDataService: DynamicDataService,
-    private readonly userService: UserService,
+    private readonly baocaoDataService: BaocaoDataService,
+    private readonly reportValidationService: ReporstValidationService,
   ) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
   @Post('insert/:idbaocao')
-  @ApiParam({ name: 'idbaocao', required: false, type: Number, description: 'Truyền vào ID của loại báo cáo' })
-  @ApiBody({ type: Object, description: 'Dữ liệu báo cáo cần nhật' })
+  @ApiOperation({
+    summary:
+      'Dữ liệu của báo cáo được bổ sung, sau đó validate, cuối cùng insert dữ liệu',
+    description: 'Nếu dữ liệu không hợp lệ, trả về thông báo lỗi validation',
+  })
+  @ApiParam({
+    name: 'idbaocao',
+    required: false,
+    type: Number,
+    description: 'Truyền vào ID của loại báo cáo',
+  })
+  @ApiBody({ type: Object, description: 'dữ liệu nhập trên client' })
   async insertData(
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
-    @Req() request: Request,
   ): Promise<DefaultResponse> {
-    return new DefaultResponse();
+    await this.baocaoDataService.fullFillData(idbaocao, data);
+    const validatedResponse = await this.reportValidationService.validateData(
+      idbaocao,
+      data,
+    );
+    if (validatedResponse.TrangThaiGui !== ResponseStatus.Success) {
+      return validatedResponse;
+    } else {
+      return await this.dynamicDataService.insertData(idbaocao, data);
+    }
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định
   @Post('update/:idbaocao/:id')
-  @ApiParam({ name: 'idbaocao', required: false, type: Number, description: 'Truyền vào ID của loại báo cáo' })
-  @ApiParam({ name: 'id', required: false, type: Number, description: 'Truyền vào id của phần tử báo cáo cần cập nhật' })
+  @ApiParam({
+    name: 'idbaocao',
+    required: false,
+    type: Number,
+    description: 'Truyền vào ID của loại báo cáo',
+  })
+  @ApiParam({
+    name: 'id',
+    required: false,
+    type: Number,
+    description: 'Truyền vào id của phần tử báo cáo cần cập nhật',
+  })
   @ApiBody({ type: Object, description: 'Dữ liệu báo cáo cần nhật' })
   async updateData(
     @Param('idbaocao') idbaocao: string,
