@@ -12,7 +12,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 1
+            "ViTri": 1,
+            "HienThi": true
         },
         {
             "IDTruong": "Quy",
@@ -23,7 +24,8 @@
                 "notNull": true,
                 "greaterThan": 0
             },
-            "ViTri": 2
+            "ViTri": 2,
+            "HienThi": false
         },
         {
             "IDTruong": "Nam",
@@ -34,7 +36,8 @@
                 "notNull": true,
                 "greaterThan": 0
             },
-            "ViTri": 3
+            "ViTri": 3,
+            "HienThi": false
         },
         {
             "IDTruong": "TenDonViHanhChinh",
@@ -44,7 +47,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 4
+            "ViTri": 4,
+            "HienThi": true
         },
         {
             "IDTruong": "TaiLieu",
@@ -54,7 +58,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 5
+            "ViTri": 5,
+            "HienThi": true
         },
         {
             "IDTruong": "TaiLieuHuyen",
@@ -66,7 +71,8 @@
                 "notNull": true,
                 "greaterThanOrEqual": 0
             },
-            "ViTri": 1
+            "ViTri": 1,
+            "HienThi": true
         },
         {
             "IDTruong": "TaiLieuXa",
@@ -78,7 +84,8 @@
                 "notNull": true,
                 "greaterThanOrEqual": 0
             },
-            "ViTri": 2
+            "ViTri": 2,
+            "HienThi": true
         },
         {
             "IDTruong": "BanTinGiay",
@@ -88,7 +95,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 6
+            "ViTri": 6,
+            "HienThi": true
         },
         {
             "IDTruong": "BanTinHuyen",
@@ -100,7 +108,8 @@
                 "notNull": true,
                 "greaterThanOrEqual": 0
             },
-            "ViTri": 1
+            "ViTri": 1,
+            "HienThi": true
         },
         {
             "IDTruong": "BanTinXa",
@@ -112,7 +121,8 @@
                 "notNull": true,
                 "greaterThanOrEqual": 0
             },
-            "ViTri": 2
+            "ViTri": 2,
+            "HienThi": true
         },
         {
             "IDTruong": "GhiChu",
@@ -123,7 +133,8 @@
                 "notNull": false,
                 "maxLength": 500
             },
-            "ViTri": 7
+            "ViTri": 7,
+            "HienThi": true
         },
         {
             "IDTruong": "AdUnitLevel1",
@@ -133,7 +144,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 8
+            "ViTri": 8,
+            "HienThi": false
         },
         {
             "IDTruong": "AdUnitLevel2",
@@ -143,7 +155,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 9
+            "ViTri": 9,
+            "HienThi": false
         },
         {
             "IDTruong": "AdUnitLevel3",
@@ -153,7 +166,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 10
+            "ViTri": 10,
+            "HienThi": false
         },
         {
             "IDTruong": "NguoiTao",
@@ -163,7 +177,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 11
+            "ViTri": 11,
+            "HienThi": false
         },
         {
             "IDTruong": "NgayTao",
@@ -173,7 +188,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 12
+            "ViTri": 12,
+            "HienThi": false
         },
         {
             "IDTruong": "CodeLevel1",
@@ -184,7 +200,8 @@
                 "maxLength": 20,
                 "notNull": true
             },
-            "ViTri": 13
+            "ViTri": 13,
+            "HienThi": false
         },
         {
             "IDTruong": "CodeLevel2",
@@ -195,7 +212,8 @@
                 "maxLength": 20,
                 "notNull": true
             },
-            "ViTri": 14
+            "ViTri": 14,
+            "HienThi": false
         },
         {
             "IDTruong": "CodeLevel3",
@@ -206,7 +224,8 @@
                 "maxLength": 20,
                 "notNull": true
             },
-            "ViTri": 15
+            "ViTri": 15,
+            "HienThi": false
         },
         {
             "IDTruong": "Status",
@@ -216,7 +235,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 16
+            "ViTri": 16,
+            "HienThi": false
         },
         {
             "IDTruong": "Version",
@@ -226,7 +246,8 @@
             "QuyLuat": {
                 "notNull": true
             },
-            "ViTri": 17
+            "ViTri": 17,
+            "HienThi": false
         }
     ],
     "TrangThaiBaoCao": 1
