@@ -87,6 +87,10 @@ class TruongThongTin {
   @Prop({ type: Number, required: true })
   @ApiPropertyOptional({description: 'Thứ tự hiển thị',  type: Number })
   ViTri: number;
+
+  @Prop({ type: Boolean, required: true })
+  @ApiPropertyOptional({description: 'Hiển thị',  type: Boolean })
+  HienThi: boolean;
 }
 
 @Schema({collection: 'report_structure'})
