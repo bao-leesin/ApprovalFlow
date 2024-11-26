@@ -13,9 +13,16 @@ export class LoaiBaoCaoService {
 
   // Tạo mới loại báo cáo
   async create(LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
-    const newLoaiBaoCao = new this.LoaiBaoCaoModel(LoaiBaoCao);
-    await newLoaiBaoCao.save();
-    return DefaultResponse.success('Thêm mới thành công');
+    //Kiểm tra trùng IDBaoCao và LuuTru
+    const filter = { $or: [{ IDBaoCao: LoaiBaoCao.IDBaoCao }, { LuuTru: LoaiBaoCao.LuuTru }] };
+    const total = await this.LoaiBaoCaoModel.countDocuments(filter);
+    if(total >0){
+      return DefaultResponse.failure('IDBaoCao hoặc LuuTru bi trùng');
+    }else{
+      const newLoaiBaoCao = new this.LoaiBaoCaoModel(LoaiBaoCao);
+      await newLoaiBaoCao.save();
+      return DefaultResponse.success('Thêm mới thành công');
+    }
   }
 
   // Lấy tất cả loại báo cáo với phân trang
@@ -87,15 +94,28 @@ export class LoaiBaoCaoService {
 
   // Cập nhật loại báo cáo theo ID
   async update(id: string, LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
-    const updatedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndUpdate(
-      id,
-      LoaiBaoCao,
-      { new: true },
-    ).exec();
-    if (!updatedLoaiBaoCao) {
-      return DefaultResponse.failure('Cập nhật không thành công');
-    }
-    return DefaultResponse.success(updatedLoaiBaoCao);
+    //Kiểm tra chống trùng IDBaoCao và LuuTru
+    const checkExists = await this.LoaiBaoCaoModel.findOne({
+      $and: [
+        { _id: { $ne: id } },
+        { $or: [{ IDBaoCao: LoaiBaoCao.IDBaoCao }, { LuuTru: LoaiBaoCao.LuuTru }] },
+      ],
+    }).exec();
+    if (checkExists) {
+      return DefaultResponse.failure(
+        `IDBaoCao ${LoaiBaoCao.IDBaoCao} hoặc LuuTru ${LoaiBaoCao.LuuTru} đã tồn tại`,
+      );
+    }else{
+      const updatedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndUpdate(
+        id,
+        LoaiBaoCao,
+        { new: true },
+      ).exec();
+      if (!updatedLoaiBaoCao) {
+        return DefaultResponse.failure('Cập nhật không thành công');
+      }
+      return DefaultResponse.success(updatedLoaiBaoCao);
+    }    
   }
 
   // Xóa loại báo cáo theo ID
