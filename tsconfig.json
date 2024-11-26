@@ -16,6 +16,9 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false
-  }
+    "noFallthroughCasesInSwitch": false,
+    "resolveJsonModule": true
+  },
+  // build các file ts, js và json trong thư mục src
+  "include": ["src/**/*.ts", "src/**/*.json","src/**/*.js"]
 }
