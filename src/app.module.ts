@@ -10,6 +10,8 @@ import { DynamicDataController } from './dynamic-data.controller';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
+import { QuyTrinhService } from './services/quytrinh.service';
+import { QuyTrinhController } from './quytrinh.controller';
 import { UserService } from './services/external-api.service';
 import { DonViHanhChinhService } from './services/don-vi-hanh-chinh.service';
 import { BaocaoDataService } from './services/baocao-data.service';
@@ -17,10 +19,11 @@ import { GlobalExceptionFilter } from './common/GlobalExceptionHandler';
 import { LogService } from './services/log.service';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
+import { QuyTrinh, QuyTrinhSchema } from './models/QuyTrinh.schema';
 import {
   ExceptionLog,
-  ReportDataLog,
   LogSchema,
+  ReportDataLog,
   ReportDataLogSchema,
 } from './models/Log.schema';
 import {
@@ -30,6 +33,7 @@ import {
 
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
+  { name: QuyTrinh.name, schema: QuyTrinhSchema },
   { name: ExceptionLog.name, schema: LogSchema },
   { name: DonViHanhChinh.name, schema: DonViHanhChinhSchema },
   { name: ReportDataLog.name, schema: ReportDataLogSchema },
@@ -52,15 +56,21 @@ export const schemas = [
     }),
     MongooseModule.forFeature(schemas), //Danh sách toàn bộ schema của các DV
   ],
-  controllers: [LoaiBaoCaoController, DynamicDataController],
+
+  controllers: [
+    LoaiBaoCaoController,
+    QuyTrinhController,
+    DynamicDataController,
+  ],
   providers: [
     LoaiBaoCaoService,
+    QuyTrinhService,
     BaocaoDataService,
     DynamicDataService,
     ReporstValidationService,
     DonViHanhChinhService,
-    LogService,
     UserService,
+    LogService,
     {
       provide: APP_FILTER,
       useClass: GlobalExceptionFilter,
