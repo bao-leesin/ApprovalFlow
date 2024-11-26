@@ -1,11 +1,12 @@
 import {
-  Controller,
-  Post,
   Body,
-  Param,
-  Get,
-  Query,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Post,
+  Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { DynamicDataService } from './services/dynamic-data.service';
@@ -13,13 +14,15 @@ import { DefaultResponse, ResponseStatus } from './models/DefaultResponse';
 import { ExternalJwtGuard } from './validation/jwt-guard';
 import {
   ApiBearerAuth,
-  ApiTags,
-  ApiParam,
   ApiBody,
   ApiOperation,
+  ApiParam,
+  ApiTags,
 } from '@nestjs/swagger';
 import { BaocaoDataService } from './services/baocao-data.service';
 import { ReporstValidationService } from './services/validation.service';
+import { Request } from 'express';
+import { LoaiBaoCaoService } from './services/loaibaocao.service';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -30,6 +33,7 @@ export class DynamicDataController {
     private readonly dynamicDataService: DynamicDataService,
     private readonly baocaoDataService: BaocaoDataService,
     private readonly reportValidationService: ReporstValidationService,
+    private readonly loaiBaoCaoService: LoaiBaoCaoService,
   ) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
@@ -49,17 +53,25 @@ export class DynamicDataController {
   async insertData(
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
+    @Req() req: Request,
   ): Promise<DefaultResponse> {
-    await this.baocaoDataService.fullFillData(idbaocao, data);
+    // Version sẽ tăng khi edit, tạm thời hardcode ở đây do add and edit dùng chung hàm fullFillData
+    data['Version'] = 1;
+
+    const loaiBaoCao = await this.loaiBaoCaoService.getOneByFilter({
+      IDBaoCao: idbaocao,
+    });
+
+    await this.baocaoDataService.fullFillData(loaiBaoCao, data, req);
+
     const validatedResponse = await this.reportValidationService.validateData(
       idbaocao,
       data,
     );
-    if (validatedResponse.TrangThaiGui !== ResponseStatus.Success) {
-      return validatedResponse;
-    } else {
-      return await this.dynamicDataService.insertData(idbaocao, data);
-    }
+
+    return validatedResponse.TrangThaiGui !== ResponseStatus.Success
+      ? validatedResponse
+      : await this.dynamicDataService.insertData(loaiBaoCao.LuuTru, data);
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định

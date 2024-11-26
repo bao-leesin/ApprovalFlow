@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit, Req, Scope, Inject } from '@nestjs/common';
+import { Injectable, OnModuleInit, Req, Scope } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { UserInfo } from '../models/UserInfo';
 import { ConfigService } from '@nestjs/config';
@@ -6,6 +6,9 @@ import { firstValueFrom, map } from 'rxjs';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { Request } from 'express';
+
+// userservice sẽ có vòng đời là singleton
+// còn user-info sẽ gắn với jwt, do tính chất ít thay đổi của thông tin người dùng trong HTN
 
 @Injectable({ scope: Scope.DEFAULT })
 export class UserService implements OnModuleInit {

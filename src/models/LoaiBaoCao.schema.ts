@@ -122,7 +122,7 @@ export class LoaiBaoCao extends Document {
     description: 'Tên collection lưu trữ báo cáo',
     type: String,
   })
-  LuuTru: String;
+  LuuTru: string;
 
   @Prop({ type: [TruongThongTin], required: true })
   @ApiPropertyOptional({

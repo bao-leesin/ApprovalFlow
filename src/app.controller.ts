@@ -33,7 +33,6 @@ export class LoaiBaoCaoController {
     @Body() LoaiBaoCao: LoaiBaoCao,
   ): Promise<DefaultResponse> {
     const data = await this.LoaiBaoCaoService.create(LoaiBaoCao);
-    console.log(data);
     return DefaultResponse.success('Thêm mới thành công');
   }
 
