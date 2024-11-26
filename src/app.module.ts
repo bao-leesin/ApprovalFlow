@@ -11,6 +11,7 @@ import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
 import { QuyTrinhService } from './services/quytrinh.service';
+import {QuyTrinhController} from './quytrinh.controller';
 //Danh sách schema
 import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
 import { QuyTrinh, QuyTrinhSchema } from './models/QuyTrinh.schema';
@@ -40,7 +41,7 @@ export const schemas = [
     }),
     MongooseModule.forFeature(schemas), //Danh sách toàn bộ schema của các DV
   ],
-  controllers: [LoaiBaoCaoController,DynamicDataController],
+  controllers: [LoaiBaoCaoController,QuyTrinhController,DynamicDataController],
   providers: [LoaiBaoCaoService,QuyTrinhService,DynamicDataService,ReporstValidationService, LogService,{
     provide: APP_FILTER,
     useClass: GlobalExceptionFilter,
