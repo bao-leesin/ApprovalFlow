@@ -6,72 +6,34 @@ import {
   Param,
   Post,
   Query,
-  Req,
   UseGuards,
 } from '@nestjs/common';
-import { DynamicDataService } from './services/dynamic-data.service';
-import { DefaultResponse, ResponseStatus } from './models/DefaultResponse';
-import { ExternalJwtGuard } from './validation/jwt-guard';
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiTags,
-} from '@nestjs/swagger';
-import { BaocaoDataService } from './services/baocao-data.service';
-import { ReporstValidationService } from './services/validation.service';
-import { Request } from 'express';
-import { LoaiBaoCaoService } from './services/loaibaocao.service';
+import { DynamicDataService } from '../services/dynamic-data.service';
+import { DefaultResponse } from '../models/DefaultResponse';
+import { ExternalJwtGuard } from '../validation/jwt-guard';
+import { ApiBearerAuth, ApiBody, ApiParam, ApiTags } from '@nestjs/swagger';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
 @ApiTags('Cập nhật báo cáo')
 @Controller('baocao')
 export class DynamicDataController {
-  constructor(
-    private readonly dynamicDataService: DynamicDataService,
-    private readonly baocaoDataService: BaocaoDataService,
-    private readonly reportValidationService: ReporstValidationService,
-    private readonly loaiBaoCaoService: LoaiBaoCaoService,
-  ) {}
+  constructor(private readonly dynamicDataService: DynamicDataService) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
   @Post('insert/:idbaocao')
-  @ApiOperation({
-    summary:
-      'Dữ liệu của báo cáo được bổ sung, sau đó validate, cuối cùng insert dữ liệu',
-    description: 'Nếu dữ liệu không hợp lệ, trả về thông báo lỗi validation',
-  })
   @ApiParam({
     name: 'idbaocao',
     required: false,
     type: Number,
     description: 'Truyền vào ID của loại báo cáo',
   })
-  @ApiBody({ type: Object, description: 'dữ liệu nhập trên client' })
+  @ApiBody({ type: Object, description: 'Dữ liệu báo cáo cần nhật' })
   async insertData(
     @Param('idbaocao') idbaocao: string,
     @Body() data: any,
-    @Req() req: Request,
   ): Promise<DefaultResponse> {
-    // Version sẽ tăng khi edit, tạm thời hardcode ở đây do add and edit dùng chung hàm fullFillData
-    data['Version'] = 1;
-
-    const loaiBaoCao = await this.loaiBaoCaoService.getOneByFilter({
-      IDBaoCao: idbaocao,
-    });
-
-    await this.baocaoDataService.fullFillData(loaiBaoCao, data, req);
-
-    const validatedResponse = await this.reportValidationService.validateData(
-      idbaocao,
-      data,
-    );
-
-    return validatedResponse.TrangThaiGui !== ResponseStatus.Success
-      ? validatedResponse
-      : await this.dynamicDataService.insertData(loaiBaoCao.LuuTru, data);
+    return this.dynamicDataService.insertData(idbaocao, data);
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định

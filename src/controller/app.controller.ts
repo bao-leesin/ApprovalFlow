@@ -1,24 +1,24 @@
 import {
-  Controller,
-  Post,
   Body,
-  Get,
-  Put,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { LoaiBaoCaoService } from './services/loaibaocao.service';
-import { LoaiBaoCao } from './models/LoaiBaoCao.schema';
-import { ExternalJwtGuard } from './validation/jwt-guard';
-import { DefaultResponse } from './models/DefaultResponse';
+import { LoaiBaoCaoService } from '../services/loaibaocao.service';
+import { LoaiBaoCao } from '../models/LoaiBaoCao.schema';
+import { ExternalJwtGuard } from '../validation/jwt-guard';
+import { DefaultResponse } from '../models/DefaultResponse';
 import {
   ApiBearerAuth,
-  ApiTags,
   ApiOperation,
-  ApiQuery,
   ApiParam,
+  ApiQuery,
+  ApiTags,
 } from '@nestjs/swagger';
 
 @UseGuards(ExternalJwtGuard)
@@ -32,8 +32,9 @@ export class LoaiBaoCaoController {
   async addLoaiBaoCao(
     @Body() LoaiBaoCao: LoaiBaoCao,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.create(LoaiBaoCao);
-    return DefaultResponse.success('Thêm mới thành công');
+    await this.LoaiBaoCaoService.create(LoaiBaoCao);
+    // Nếu ko dính exception thì coi như thêm mới thành công
+    return DefaultResponse.success('Thêm thành công loại báo cáo mới');
   }
 
   @Get('all')

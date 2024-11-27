@@ -14,7 +14,6 @@ import { DonViHanhChinhSchema } from '../models/DonViHanhChinh.schema';
 interface BaocaoData {
   MaDinhDanh: string;
   IdBaoCao: any;
-  [key: string]: any;
 }
 
 const unableData: Record<string, any> = {
@@ -34,9 +33,6 @@ export class BaocaoDataService {
     baocaoData: BaocaoData,
     req: Request,
   ): Promise<void> {
-    if (!loaiBaoCao) {
-      throw new Error('Không tìm thấy loại báo cáo');
-    }
     // Lấy ra các trường có quy luật thông tin mặc định
     const listDefaultDataFields: TruongThongTin[] =
       loaiBaoCao.DinhNghiaTruong.filter(
