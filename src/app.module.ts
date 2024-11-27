@@ -5,13 +5,13 @@ import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
 //Khai báo controller và service
-import { LoaiBaoCaoController } from './controller/app.controller';
-import { DynamicDataController } from './controller/dynamic-data.controller';
+
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
 import { QuyTrinhService } from './services/quytrinh.service';
-import { QuyTrinhController } from './controller/quytrinh.controller';
+import { ReportController } from './controller/report.controller';
+import { LoaiBaoCaoController } from './controller/app.controller';
 import { UserService } from './services/external-api.service';
 import { DonViHanhChinhService } from './services/don-vi-hanh-chinh.service';
 import { BaocaoDataService } from './services/baocao-data.service';
@@ -30,7 +30,8 @@ import {
   DonViHanhChinh,
   DonViHanhChinhSchema,
 } from './models/DonViHanhChinh.schema';
-import { ReportController } from './controller/report.controller';
+import { QuyTrinhController } from './controller/quytrinh.controller';
+import { DynamicDataController } from './controller/dynamic-data.controller';
 
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
