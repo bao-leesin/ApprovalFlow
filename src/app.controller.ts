@@ -32,8 +32,7 @@ export class LoaiBaoCaoController {
   async addLoaiBaoCao(
     @Body() LoaiBaoCao: LoaiBaoCao,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.create(LoaiBaoCao);
-    return DefaultResponse.success('Thêm mới thành công');
+    return this.LoaiBaoCaoService.create(LoaiBaoCao);
   }
 
   @Get('all')
@@ -41,8 +40,7 @@ export class LoaiBaoCaoController {
     @Query('page') page = 1,
     @Query('limit') limit = 10,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.findAll(page, limit);
-    return DefaultResponse.success(data);
+    return this.LoaiBaoCaoService.findAll(page, limit);
   }
 
   @Get('search')
@@ -89,14 +87,8 @@ export class LoaiBaoCaoController {
     @Query('page') page = 1,
     @Query('limit') limit = 10,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.search(
-      TenBaoCao,
-      CapBaoCao,
-      TrangThaiBaoCao,
-      page,
-      limit,
-    );
-    return DefaultResponse.success(data);
+    return this.LoaiBaoCaoService.search(TenBaoCao, CapBaoCao, TrangThaiBaoCao, page, limit);
+
   }
 
   @Get(':id')
@@ -107,8 +99,7 @@ export class LoaiBaoCaoController {
     description: 'Truyền vào id của bản ghi lưu trong mongodb',
   })
   async findOne(@Param('id') id: string): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.findOne(id);
-    return DefaultResponse.success(data);
+    return this.LoaiBaoCaoService.findOne(id);
   }
 
   @Put('update/:id')
@@ -122,9 +113,7 @@ export class LoaiBaoCaoController {
     @Param('id') id: string,
     @Body() LoaiBaoCao: LoaiBaoCao,
   ): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.update(id, LoaiBaoCao);
-    console.log(data);
-    return DefaultResponse.success('Cập nhật thành công');
+    return this.LoaiBaoCaoService.update(id, LoaiBaoCao);
   }
 
   @Delete('delete/:id')
@@ -135,8 +124,6 @@ export class LoaiBaoCaoController {
     description: 'Truyền vào id của bản ghi lưu trong mongodb',
   })
   async delete(@Param('id') id: string): Promise<DefaultResponse> {
-    const data = await this.LoaiBaoCaoService.delete(id);
-    console.log(data);
-    return DefaultResponse.success('Xóa thành công');
+    return this.LoaiBaoCaoService.delete(id);
   }
 }
