@@ -5,13 +5,13 @@ import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
 //Khai báo controller và service
-import { LoaiBaoCaoController } from './app.controller';
-import { DynamicDataController } from './dynamic-data.controller';
+import { LoaiBaoCaoController } from './controller/app.controller';
+import { DynamicDataController } from './controller/dynamic-data.controller';
 import { LoaiBaoCaoService } from './services/loaibaocao.service';
 import { DynamicDataService } from './services/dynamic-data.service';
 import { ReporstValidationService } from './services/validation.service';
 import { QuyTrinhService } from './services/quytrinh.service';
-import { QuyTrinhController } from './quytrinh.controller';
+import { QuyTrinhController } from './controller/quytrinh.controller';
 import { UserService } from './services/external-api.service';
 import { DonViHanhChinhService } from './services/don-vi-hanh-chinh.service';
 import { BaocaoDataService } from './services/baocao-data.service';
@@ -22,7 +22,7 @@ import { LoaiBaoCao, LoaiBaoCaoSchema } from './models/LoaiBaoCao.schema';
 import { QuyTrinh, QuyTrinhSchema } from './models/QuyTrinh.schema';
 import {
   ExceptionLog,
-  LogSchema,
+  ExceptionLogSchema,
   ReportDataLog,
   ReportDataLogSchema,
 } from './models/Log.schema';
@@ -30,12 +30,13 @@ import {
   DonViHanhChinh,
   DonViHanhChinhSchema,
 } from './models/DonViHanhChinh.schema';
+import { ReportController } from './controller/report.controller';
 
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
   { name: QuyTrinh.name, schema: QuyTrinhSchema },
-  { name: ExceptionLog.name, schema: LogSchema },
   { name: DonViHanhChinh.name, schema: DonViHanhChinhSchema },
+  { name: ExceptionLog.name, schema: ExceptionLogSchema },
   { name: ReportDataLog.name, schema: ReportDataLogSchema },
 ];
 
@@ -61,6 +62,7 @@ export const schemas = [
     LoaiBaoCaoController,
     QuyTrinhController,
     DynamicDataController,
+    ReportController,
   ],
   providers: [
     LoaiBaoCaoService,

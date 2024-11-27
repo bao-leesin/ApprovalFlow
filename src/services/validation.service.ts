@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MongoClient } from 'mongodb';
 import { DefaultResponse } from '../models/DefaultResponse';
+import { IReportTime } from '../interfaces/Report';
+import { timeHelper } from 'src/common/helper';
 
 @Injectable()
 export class ReporstValidationService {
@@ -165,5 +167,14 @@ export class ReporstValidationService {
       return `Giá trị trường phải nằm trong khoảng ${quyLuat.range.min} đến ${quyLuat.range.max}.`;
     }
     return null;
+  }
+
+  // Hàm validate theo nghiệp vụ
+  async validateTimeReport(baocao: IReportTime): Promise<boolean> {
+    const now = new Date();
+    return (
+      baocao.Quy === timeHelper.getQuarter(now) &&
+      baocao.Nam === now.getFullYear()
+    );
   }
 }

@@ -1,9 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
-import { Connection } from 'mongoose';
 import * as mongoose from 'mongoose'; // Import mongoose để sử dụng ObjectId
+import { Connection } from 'mongoose';
 import { DefaultResponse } from '../models/DefaultResponse';
-import { ReporstValidationService } from './validation.service';
 
 @Injectable()
 export class DynamicDataService {
@@ -107,5 +106,13 @@ export class DynamicDataService {
     } catch (error) {
       return DefaultResponse.error('Lỗi khi tìm kiếm dữ liệu', error.message);
     }
+  }
+
+  async getDataBySystemId(collectionName: string, id: string): Promise<object> {
+    const collection = this.connection.collection(collectionName);
+    const data = await collection.findOne({
+      _id: new mongoose.Types.ObjectId(id),
+    });
+    return data;
   }
 }
