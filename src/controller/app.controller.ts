@@ -20,6 +20,11 @@ import {
   ApiQuery,
   ApiParam,
 } from '@nestjs/swagger';
+import { TypeExecutionRule } from '../interfaces/IExcutionDefaultDataRule';
+import { DonViHanhChinhSchema } from '../models/DonViHanhChinh.schema';
+import { TimeHelper } from '../common/helper';
+import { UserInfo } from '../models/UserInfo';
+import { unableData } from '../services/baocao-data.service';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -27,6 +32,53 @@ import {
 @Controller('baocao/loaibaocao')
 export class LoaiBaoCaoController {
   constructor(private readonly LoaiBaoCaoService: LoaiBaoCaoService) {}
+
+  @Get('default-data-rule-templates')
+  async getDefaultDataRules(): Promise<DefaultResponse> {
+    return DefaultResponse.success([
+      {
+        type: TypeExecutionRule.database,
+        listCollection: [
+          {
+            CollectionName: 'danh_sach_don_vi_hanh_chinh',
+            ListKey: Object.keys(DonViHanhChinhSchema.paths).filter(
+              (key) => key !== '_id' && key !== '__v',
+            ),
+          },
+        ],
+      },
+      {
+        type: TypeExecutionRule.function,
+        listFunction: {
+          FunctionPrototype: TimeHelper.name,
+          ListFunctionKey: Object.getOwnPropertyNames(
+            TimeHelper.prototype,
+          ).filter(
+            (prop) =>
+              typeof TimeHelper.prototype[prop] === 'function' &&
+              prop !== 'constructor',
+          ),
+        },
+      },
+      {
+        type: TypeExecutionRule.external,
+        listExternalService: [
+          {
+            ServiceName: 'user',
+            ListKey: Object.keys(new UserInfo()).filter(
+              (key) => key !== 'constructor' && typeof key === 'string',
+            ),
+          },
+          {
+            ServiceName: 'unable',
+            ListKey: Object.keys(unableData).filter(
+              (key) => typeof key === 'string',
+            ),
+          },
+        ],
+      },
+    ]);
+  }
 
   @Post('add')
   async addLoaiBaoCao(
@@ -87,7 +139,13 @@ export class LoaiBaoCaoController {
     @Query('page') page = 1,
     @Query('limit') limit = 10,
   ): Promise<DefaultResponse> {
-    return this.LoaiBaoCaoService.search(TenBaoCao, CapBaoCao, TrangThaiBaoCao, page, limit);
+    return this.LoaiBaoCaoService.search(
+      TenBaoCao,
+      CapBaoCao,
+      TrangThaiBaoCao,
+      page,
+      limit,
+    );
   }
 
   @Get(':id')

@@ -6,7 +6,7 @@ import {
   IExecutionDefaultDataRule,
   TypeExecutionRule,
 } from 'src/interfaces/IExcutionDefaultDataRule';
-import { timeHelper } from '../common/helper';
+import { TimeHelper } from '../common/helper';
 import { Request } from 'express';
 import { UserService } from './external-api.service';
 import { DonViHanhChinhSchema } from '../models/DonViHanhChinh.schema';
@@ -16,7 +16,7 @@ interface BaocaoData {
   IdBaoCao: any;
 }
 
-const unableData: Record<string, any> = {
+export const unableData: Record<string, any> = {
   status: 0,
 };
 
@@ -102,8 +102,9 @@ export class BaocaoDataService {
     params?: Record<string, any>,
   ): Promise<any> {
     switch (functionPrototype) {
-      case 'timeHelper':
-        return timeHelper[key](new Date());
+      case TimeHelper.name:
+        const timeHelperInstance = new TimeHelper(new Date());
+        return timeHelperInstance[key].apply(timeHelperInstance);
     }
   }
 
