@@ -103,7 +103,7 @@ export class TruongThongTin {
   ViTri: number;
 
   @Prop({ type: Boolean, required: true })
-  @ApiPropertyOptional({description: 'Hiển thị',  type: Boolean })
+  @ApiPropertyOptional({ description: 'Hiển thị', type: Boolean })
   HienThi: boolean;
 }
 
@@ -138,6 +138,10 @@ export class LoaiBaoCao extends Document {
   @Prop({ required: true, enum: TrangThaiBaoCao })
   @ApiPropertyOptional({ description: 'Trạng thái báo cáo', type: String })
   TrangThaiBaoCao: TrangThaiBaoCao;
+
+  @Prop({ required: true })
+  @ApiPropertyOptional({ description: 'Quy trình của báo cáo', type: String })
+  IDQuyTrinh: string;
 }
 
 export const LoaiBaoCaoSchema = SchemaFactory.createForClass(LoaiBaoCao);

@@ -25,7 +25,9 @@ import { LoaiBaoCaoService } from '../services/loaibaocao.service';
 import { LogService } from '../services/log.service';
 import { Request } from 'express';
 import { DefaultResponse, ResponseStatus } from '../models/DefaultResponse';
-import { IReportVersion, IReportTime } from '../interfaces/Report';
+import { IReportTime, IReportVersion } from '../interfaces/Report';
+import { QuyTrinhService } from '../services/quytrinh.service';
+import { QuyTrinh } from '../models/QuyTrinh.schema';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -38,6 +40,7 @@ export class ReportController {
     private readonly reportValidationService: ReporstValidationService,
     private readonly loaiBaoCaoService: LoaiBaoCaoService,
     private readonly logService: LogService,
+    private readonly quyTrinhService: QuyTrinhService,
   ) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
@@ -65,6 +68,12 @@ export class ReportController {
     const loaiBaoCao = await this.loaiBaoCaoService.getOneByFilter({
       IDBaoCao: idbaocao,
     });
+
+    data['QuyTrinh'] = await this.quyTrinhService.findByIDQuyTrinh(
+      loaiBaoCao.IDQuyTrinh,
+    );
+
+    data['Status'] = data.QuyTrinh.CacBuoc[0].IDBuoc;
 
     await this.baocaoDataService.fullFillData(loaiBaoCao, data, req);
 
