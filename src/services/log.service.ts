@@ -29,9 +29,9 @@ export class LogService {
     return newLog.save();
   }
 
-  async logReportData(context: any): Promise<ReportDataLog> {
+  async logReportData(content: any): Promise<ReportDataLog> {
     const newLog = new this.reportDataLogModel({
-      context,
+      content,
     });
     return newLog.save();
   }
