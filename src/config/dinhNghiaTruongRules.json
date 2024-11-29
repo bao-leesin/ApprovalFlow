@@ -40,14 +40,14 @@
     "rule": "greaterThanOrEqual",
     "description": "Xác định giá trị phải lớn hơn hoặc bằng một số cụ thể.",
     "parameters": {
-      "value": "number"
+      "greaterThanOrEqual": "number"
     }
   },
   {
     "rule": "lessThan",
     "description": "Xác định giá trị phải nhỏ hơn một số cụ thể.",
     "parameters": {
-      "value": "number"
+      "lessThan": "number"
     }
   },
   {
@@ -113,6 +113,13 @@
     "parameters": {
       "startTime": "time",
       "endTime": "time"
+    }
+  },
+  {
+    "rule": "defaultDataRule",
+    "description": "Xác định giá trị mặc định cho trường.",
+    "parameters": {
+      "type": "object"
     }
   }
 ]
