@@ -13,12 +13,13 @@ export class LoaiBaoCaoService {
   // Tạo mới loại báo cáo
   async create(LoaiBaoCao: LoaiBaoCao): Promise<DefaultResponse> {
     //Kiểm tra trùng IDBaoCao và LuuTru
-    const filter = { $or: [{ IDBaoCao: LoaiBaoCao.IDBaoCao }, { LuuTru: LoaiBaoCao.LuuTru }] };
+    const filter = {
+      $or: [{ IDBaoCao: LoaiBaoCao.IDBaoCao }, { LuuTru: LoaiBaoCao.LuuTru }],
+    };
     const total = await this.LoaiBaoCaoModel.countDocuments(filter);
-    if(total >0){
+    if (total > 0) {
       return DefaultResponse.failure('IDBaoCao hoặc LuuTru bi trùng');
-
-    }else{
+    } else {
       const newLoaiBaoCao = new this.LoaiBaoCaoModel(LoaiBaoCao);
       await newLoaiBaoCao.save();
       return DefaultResponse.success('Thêm mới thành công');
@@ -55,20 +56,20 @@ export class LoaiBaoCaoService {
   ): Promise<DefaultResponse> {
     const skip = (page - 1) * limit;
     // Xây dựng điều kiện tìm kiếm
-    const filter: any = {};  
+    const filter: any = {};
     if (TenBaoCao) {
       const regex = new RegExp(TenBaoCao, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
       filter.$or = [{ TenBaoCao: regex }];
-    }  
+    }
     if (CapBaoCao !== null && CapBaoCao !== undefined) {
       filter.CapBaoCao = CapBaoCao;
-    }  
+    }
     if (TrangThaiBaoCao !== null && TrangThaiBaoCao !== undefined) {
       filter.TrangThaiBaoCao = TrangThaiBaoCao;
-    }  
+    }
     // Tính tổng số kết quả
     const total = await this.LoaiBaoCaoModel.countDocuments(filter);
-  
+
     // Lấy danh sách kết quả
     const LoaiBaoCaos = await this.LoaiBaoCaoModel.find(filter)
       .skip(skip)
@@ -86,6 +87,7 @@ export class LoaiBaoCaoService {
   // Tìm loại báo cáo theo ID
   async findOne(id: string): Promise<DefaultResponse> {
     const loaiBaoCao = await this.LoaiBaoCaoModel.findById(id).exec();
+    loaiBaoCao.DinhNghiaTruong.sort((a, b) => a.ViTri - b.ViTri);
     if (!loaiBaoCao) {
       return DefaultResponse.failure('Không tìm thấy đối tượng');
     }
@@ -98,14 +100,19 @@ export class LoaiBaoCaoService {
     const checkExists = await this.LoaiBaoCaoModel.findOne({
       $and: [
         { _id: { $ne: id } },
-        { $or: [{ IDBaoCao: LoaiBaoCao.IDBaoCao }, { LuuTru: LoaiBaoCao.LuuTru }] },
+        {
+          $or: [
+            { IDBaoCao: LoaiBaoCao.IDBaoCao },
+            { LuuTru: LoaiBaoCao.LuuTru },
+          ],
+        },
       ],
     }).exec();
     if (checkExists) {
       return DefaultResponse.failure(
         `IDBaoCao ${LoaiBaoCao.IDBaoCao} hoặc LuuTru ${LoaiBaoCao.LuuTru} đã tồn tại`,
       );
-    }else{
+    } else {
       const updatedLoaiBaoCao = await this.LoaiBaoCaoModel.findByIdAndUpdate(
         id,
         LoaiBaoCao,
@@ -115,11 +122,11 @@ export class LoaiBaoCaoService {
         return DefaultResponse.failure('Cập nhật không thành công');
       }
       return DefaultResponse.success(updatedLoaiBaoCao);
-    }    
+    }
   }
 
-   // Xóa loại báo cáo theo ID
-   async delete(id: string): Promise<DefaultResponse> {
+  // Xóa loại báo cáo theo ID
+  async delete(id: string): Promise<DefaultResponse> {
     const deletedLoaiBaoCao =
       await this.LoaiBaoCaoModel.findByIdAndDelete(id).exec();
     if (!deletedLoaiBaoCao) {
