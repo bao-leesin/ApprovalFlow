@@ -23,7 +23,7 @@ import {
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
 @ApiTags('Quản lý các quy trình duyệt báo cáo')
-@Controller('quytrinh')
+@Controller('baocao/quytrinh')
 export class QuyTrinhController {
   constructor(private readonly QuyTrinhService: QuyTrinhService) {}
 

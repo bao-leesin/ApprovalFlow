@@ -32,6 +32,7 @@ import {
 } from './models/DonViHanhChinh.schema';
 import { QuyTrinhController } from './controller/quytrinh.controller';
 import { DynamicDataController } from './controller/dynamic-data.controller';
+import { RuleController } from './controller/rule.controller';
 
 export const schemas = [
   { name: LoaiBaoCao.name, schema: LoaiBaoCaoSchema },
@@ -64,6 +65,7 @@ export const schemas = [
     QuyTrinhController,
     DynamicDataController,
     ReportController,
+    RuleController,
   ],
   providers: [
     LoaiBaoCaoService,

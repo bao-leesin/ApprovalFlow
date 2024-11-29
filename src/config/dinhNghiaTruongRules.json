@@ -1,0 +1,118 @@
+[
+  {
+    "rule": "parentId",
+    "description": "Xác định trường cha của trường hiện tại."
+  },
+  {
+    "rule": "notNull",
+    "description": "Trường này không được để trống."
+  },
+  {
+    "rule": "minLength",
+    "description": "Xác định số ký tự tối thiểu.",
+    "parameters": {
+      "minLength": "number"
+    }
+  },
+  {
+    "rule": "maxLength",
+    "description": "Xác định số ký tự tối đa.",
+    "parameters": {
+      "maxLength": "number"
+    }
+  },
+  {
+    "rule": "exactLength",
+    "description": "Yêu cầu một số ký tự cụ thể.",
+    "parameters": {
+      "length": "number"
+    }
+  },
+  {
+    "rule": "range",
+    "description": "Giá trị số phải nằm trong một khoảng xác định.",
+    "parameters": {
+      "min": "number",
+      "max": "number"
+    }
+  },
+  {
+    "rule": "greaterThanOrEqual",
+    "description": "Xác định giá trị phải lớn hơn hoặc bằng một số cụ thể.",
+    "parameters": {
+      "value": "number"
+    }
+  },
+  {
+    "rule": "lessThan",
+    "description": "Xác định giá trị phải nhỏ hơn một số cụ thể.",
+    "parameters": {
+      "value": "number"
+    }
+  },
+  {
+    "rule": "wholeNumberOnly",
+    "description": "Yêu cầu nhập số nguyên."
+  },
+  {
+    "rule": "decimalsAllowed",
+    "description": "Giới hạn số chữ số thập phân.",
+    "parameters": {
+      "maxDecimalPlaces": "number"
+    }
+  },
+  {
+    "rule": "allowedCharacters",
+    "description": "Giới hạn đầu vào chỉ gồm các ký tự nhất định.",
+    "parameters": {
+      "allowedCharacters": "string"
+    }
+  },
+  {
+    "rule": "disallowedCharacters",
+    "description": "Cấm sử dụng các ký tự cụ thể.",
+    "parameters": {
+      "disallowedCharacters": "string"
+    }
+  },
+  {
+    "rule": "option",
+    "description": "Chỉ chấp nhận một số giá trị cụ thể.",
+    "parameters": {
+      "options": "array"
+    }
+  },
+  {
+    "rule": "patternMatching",
+    "description": "Áp dụng định dạng cụ thể bằng biểu thức chính quy.",
+    "parameters": {
+      "regex": "string"
+    }
+  },
+  {
+    "rule": "validDateFormat",
+    "description": "Đảm bảo ngày nhập theo một định dạng cụ thể.",
+    "parameters": {
+      "format": "string"
+    }
+  },
+  {
+    "rule": "futureOrPastDate",
+    "description": "Đảm bảo ngày là quá khứ, tương lai hoặc nằm trong một khoảng thời gian nhất định.",
+    "parameters": {
+      "type": "string",
+      "range": {
+        "startDate": "date",
+        "endDate": "date"
+      }
+    }
+  },
+  {
+    "rule": "timeRange",
+    "description": "Giới hạn thời gian trong một khoảng hợp lệ.",
+    "parameters": {
+      "startTime": "time",
+      "endTime": "time"
+    }
+  }
+]
