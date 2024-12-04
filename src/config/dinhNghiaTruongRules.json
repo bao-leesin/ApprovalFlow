@@ -1,11 +1,17 @@
 [
   {
     "rule": "parentId",
-    "description": "Xác định trường cha của trường hiện tại."
+    "description": "Xác định trường cha của trường hiện tại.",
+    "parameters": {
+      "parentId": "string"
+    }
   },
   {
     "rule": "notNull",
-    "description": "Trường này không được để trống."
+    "description": "Trường này không được để trống.",
+    "parameters": {
+      "notNull": "boolean"
+    }
   },
   {
     "rule": "minLength",
@@ -52,7 +58,10 @@
   },
   {
     "rule": "wholeNumberOnly",
-    "description": "Yêu cầu nhập số nguyên."
+    "description": "Yêu cầu nhập số nguyên.",
+    "parameters": {
+      "wholeNumberOnly": "boolean"
+    }
   },
   {
     "rule": "decimalsAllowed",
@@ -119,7 +128,8 @@
     "rule": "defaultDataRule",
     "description": "Xác định giá trị mặc định cho trường.",
     "parameters": {
-      "type": "object"
+      "defaultDataRule": "service",
+      "service": "baocao/quy-luat/default-data-rule-templates"
     }
   }
 ]
