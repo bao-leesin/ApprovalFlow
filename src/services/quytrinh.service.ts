@@ -49,24 +49,24 @@ export class QuyTrinhService {
   ): Promise<DefaultResponse> {
     const skip = (page - 1) * limit;
     // Xây dựng điều kiện tìm kiếm
-    const filter: any = {};  
+    const filter: any = {};
     if (TenQuyTrinh) {
       const regex = new RegExp(TenQuyTrinh, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
       filter.$or = [{ TenQuyTrinh: regex }];
-    }  
+    }
     if (IDQuyTrinh) {
-        const regex = new RegExp(IDQuyTrinh, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
-        filter.$or = [{ IDQuyTrinh: regex }];
-    }  
+      const regex = new RegExp(IDQuyTrinh, 'i'); // Tạo regex cho tìm kiếm không phân biệt chữ hoa chữ thường
+      filter.$or = [{ IDQuyTrinh: regex }];
+    }
     if (CapSuDung !== null && CapSuDung !== undefined) {
       filter.CapSuDung = CapSuDung;
-    }  
+    }
     if (TrangThaiQuyTrinh !== null && TrangThaiQuyTrinh !== undefined) {
-        filter.TrangThaiQuyTrinh = TrangThaiQuyTrinh;
-      } 
+      filter.TrangThaiQuyTrinh = TrangThaiQuyTrinh;
+    }
     // Tính tổng số kết quả
     const total = await this.QuyTrinhModel.countDocuments(filter);
-  
+
     // Lấy danh sách kết quả
     const QuyTrinhs = await this.QuyTrinhModel.find(filter)
       .skip(skip)
@@ -111,5 +111,10 @@ export class QuyTrinhService {
       return DefaultResponse.failure('Xóa đối tượng không thành công');
     }
     return DefaultResponse.success('Xóa đối tượng thành công');
+  }
+
+  // Lấy quy trinh theo ID_QuyTrinh
+  async findByIDQuyTrinh(IDQuyTrinh: string): Promise<QuyTrinh> {
+    return this.QuyTrinhModel.findOne({ IDQuyTrinh: IDQuyTrinh }).exec();
   }
 }

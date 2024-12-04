@@ -25,7 +25,10 @@ import { LoaiBaoCaoService } from '../services/loaibaocao.service';
 import { LogService } from '../services/log.service';
 import { Request } from 'express';
 import { DefaultResponse, ResponseStatus } from '../models/DefaultResponse';
-import { IReportVersion, IReportTime } from '../interfaces/Report';
+import { IReportTime, IReportVersion } from '../interfaces/Report';
+import { QuyTrinhService } from '../services/quytrinh.service';
+import { Quyen, QuyTrinh } from '../models/QuyTrinh.schema';
+import { UserService } from '../services/external-api.service';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -38,6 +41,8 @@ export class ReportController {
     private readonly reportValidationService: ReporstValidationService,
     private readonly loaiBaoCaoService: LoaiBaoCaoService,
     private readonly logService: LogService,
+    private readonly quyTrinhService: QuyTrinhService,
+    private readonly userService: UserService,
   ) {}
 
   // Chèn dữ liệu mới vào collection chỉ định
@@ -66,6 +71,12 @@ export class ReportController {
       IDBaoCao: idbaocao,
     });
 
+    data['QuyTrinh'] = await this.quyTrinhService.findByIDQuyTrinh(
+      loaiBaoCao.IDQuyTrinh,
+    );
+
+    data['Status'] = data['QuyTrinh'].CacBuoc[0].IDBuoc;
+
     await this.baocaoDataService.fullFillData(loaiBaoCao, data, req);
 
     const validatedResponse = await this.reportValidationService.validateData(
@@ -79,7 +90,7 @@ export class ReportController {
   }
 
   // Cập nhật dữ liệu theo _id trong collection chỉ định
-  @Put(':idbaocao/:id')
+  @Put('cap-nhat-bao-cao/:idbaocao/:id')
   @ApiParam({
     name: 'idbaocao',
     required: false,
@@ -209,5 +220,57 @@ export class ReportController {
       page,
       limit,
     );
+  }
+
+  @ApiOperation({
+    summary: 'Api xử lý quy trình của báo cáo, ví dụ: phê duyệt, từ chối',
+    description:
+      'Bước 1: Lấy báo cáo' +
+      'Bước 2: Lấy ra quy trình của báo cáo và bước hiện tại(status)' +
+      'Bước 3: Từ bước hiện tại tìm ra bước tiếp theo, ktr xem nextStep trong param có nằm trong đó ko' +
+      'Bước 4: Kiểm tra xem user có quyền thực hiện bước tiếp theo ko',
+  })
+  @Put('push')
+  async push(
+    @Query('reportCollectionName') reportCollectionName: string,
+    @Query('id') id: string,
+    @Query('nextStep') nextStep: string,
+
+    @Req() req: Request,
+  ): Promise<DefaultResponse> {
+    const baoCao = (await this.dynamicDataService.getDataBySystemId(
+      reportCollectionName,
+      id,
+    )) as { Status: string; QuyTrinh: QuyTrinh };
+
+    let currentStep = baoCao.Status;
+
+    const process = baoCao.QuyTrinh.CacBuoc.find(
+      (step) => step.IDBuoc === currentStep,
+    ).DanhSachQuyen.find((item: Quyen) => item.IDBuocDich === nextStep);
+
+    if (!process) {
+      return DefaultResponse.failure(
+        `Trong quy trình không có bước ${nextStep}`,
+      );
+    }
+
+    const userInfo = await this.userService.getFullUserInfo(req);
+
+    if (
+      process.DanhSachQuyenNguoiDung.some((item) =>
+        userInfo.permissions.includes(item),
+      )
+    ) {
+      baoCao.Status = nextStep;
+      await this.dynamicDataService.updateData(
+        reportCollectionName,
+        id,
+        baoCao,
+      );
+      return DefaultResponse.success('Xử lý báo cáo thành công');
+    } else {
+      return DefaultResponse.failure('Bạn không có quyền thực hiện bước này');
+    }
   }
 }

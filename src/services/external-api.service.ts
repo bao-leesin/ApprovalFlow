@@ -96,9 +96,7 @@ export class UserService implements OnModuleInit {
     }
 
     if (userPermissionsData?.length) {
-      userInfo.permissions = userPermissionsData.map((item) => ({
-        name: item,
-      }));
+      userInfo.permissions = userPermissionsData;
     }
 
     this.userInfoCache.set(jwt, userInfo);
