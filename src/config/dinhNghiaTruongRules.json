@@ -2,134 +2,111 @@
   {
     "rule": "parentId",
     "description": "Xác định trường cha của trường hiện tại.",
-    "parameters": {
-      "parentId": "string"
-    }
+    "type": "string",
+    "parameters": ["parentId"]
   },
   {
     "rule": "notNull",
     "description": "Trường này không được để trống.",
-    "parameters": {
-      "notNull": "boolean"
-    }
+    "type": "boolean",
+    "parameters": ["notNull"]
   },
   {
     "rule": "minLength",
     "description": "Xác định số ký tự tối thiểu.",
-    "parameters": {
-      "minLength": "number"
-    }
+    "type": "number",
+    "parameters": ["minLength"]
   },
   {
     "rule": "maxLength",
     "description": "Xác định số ký tự tối đa.",
-    "parameters": {
-      "maxLength": "number"
-    }
+    "type": "number",
+    "parameters": ["maxLength"]
   },
   {
     "rule": "exactLength",
     "description": "Yêu cầu một số ký tự cụ thể.",
-    "parameters": {
-      "length": "number"
-    }
+    "type": "number",
+    "parameters": ["length"]
   },
   {
     "rule": "range",
     "description": "Giá trị số phải nằm trong một khoảng xác định.",
-    "parameters": {
-      "min": "number",
-      "max": "number"
-    }
+    "type": "number",
+    "parameters": ["min", "max"]
   },
   {
     "rule": "greaterThanOrEqual",
     "description": "Xác định giá trị phải lớn hơn hoặc bằng một số cụ thể.",
-    "parameters": {
-      "greaterThanOrEqual": "number"
-    }
+    "type": "number",
+    "parameters": ["greaterThanOrEqual"]
   },
   {
     "rule": "lessThan",
     "description": "Xác định giá trị phải nhỏ hơn một số cụ thể.",
-    "parameters": {
-      "lessThan": "number"
-    }
+    "type": "number",
+    "parameters": ["lessThan"]
   },
   {
     "rule": "wholeNumberOnly",
     "description": "Yêu cầu nhập số nguyên.",
-    "parameters": {
-      "wholeNumberOnly": "boolean"
-    }
+    "type": "boolean",
+    "parameters": ["wholeNumberOnly"]
   },
   {
     "rule": "decimalsAllowed",
     "description": "Giới hạn số chữ số thập phân.",
-    "parameters": {
-      "maxDecimalPlaces": "number"
-    }
+    "type": "number",
+    "parameters": ["maxDecimalPlaces"]
   },
   {
     "rule": "allowedCharacters",
     "description": "Giới hạn đầu vào chỉ gồm các ký tự nhất định.",
-    "parameters": {
-      "allowedCharacters": "string"
-    }
+    "type": "string",
+    "parameters": ["allowedCharacters"]
   },
   {
     "rule": "disallowedCharacters",
     "description": "Cấm sử dụng các ký tự cụ thể.",
-    "parameters": {
-      "disallowedCharacters": "string"
-    }
+    "type": "string",
+    "parameters": ["disallowedCharacters"]
   },
   {
     "rule": "option",
     "description": "Chỉ chấp nhận một số giá trị cụ thể.",
-    "parameters": {
-      "options": "array"
-    }
+    "type": "array",
+    "parameters": ["options"]
   },
   {
     "rule": "patternMatching",
     "description": "Áp dụng định dạng cụ thể bằng biểu thức chính quy.",
-    "parameters": {
-      "regex": "string"
-    }
+    "type": "string",
+    "parameters": ["regex"]
   },
   {
     "rule": "validDateFormat",
     "description": "Đảm bảo ngày nhập theo một định dạng cụ thể.",
-    "parameters": {
-      "format": "string"
-    }
+    "type": "string",
+    "parameters": ["format"]
   },
   {
     "rule": "futureOrPastDate",
     "description": "Đảm bảo ngày là quá khứ, tương lai hoặc nằm trong một khoảng thời gian nhất định.",
-    "parameters": {
-      "type": "string",
-      "range": {
-        "startDate": "date",
-        "endDate": "date"
-      }
-    }
+    "type": "string",
+    "parameters": ["type", "startDate", "endDate"]
   },
   {
     "rule": "timeRange",
     "description": "Giới hạn thời gian trong một khoảng hợp lệ.",
-    "parameters": {
-      "startTime": "time",
-      "endTime": "time"
-    }
+    "type": "string",
+    "parameters": ["startTime", "endTime"]
   },
   {
     "rule": "defaultDataRule",
     "description": "Xác định giá trị mặc định cho trường.",
+    "type": "service",
     "parameters": {
-      "defaultDataRule": "service",
-      "service": "baocao/quy-luat/default-data-rule-templates"
+      "defaultDataRule": "baocao/quy-luat/default-data-rule-templates"
     }
   }
 ]
