@@ -4,7 +4,6 @@ import { TypeExecutionRule } from '../interfaces/IExcutionDefaultDataRule';
 import { DonViHanhChinhSchema } from '../models/DonViHanhChinh.schema';
 import { TimeHelper } from '../common/helper';
 import { UserInfo } from '../models/UserInfo';
-import { unableData } from '../services/baocao-data.service';
 import { DefaultResponse, ResponseStatus } from '../models/DefaultResponse';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs';
@@ -69,12 +68,6 @@ export class RuleController {
             ServiceName: 'user',
             ListKey: Object.keys(new UserInfo()).filter(
               (key) => key !== 'constructor' && typeof key === 'string',
-            ),
-          },
-          {
-            ServiceName: 'unable',
-            ListKey: Object.keys(unableData).filter(
-              (key) => typeof key === 'string',
             ),
           },
         ],

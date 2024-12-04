@@ -189,19 +189,23 @@ export class ReportController {
   }
 
   // Lấy tất cả dữ liệu theo phân trang
-  @Get('all/:idbaocao')
+  @Get('all/:reportCollectionName')
   async getAllData(
-    @Param('idbaocao') idbaocao: string,
+    @Param('reportCollectionName') reportCollectionName: string,
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
   ): Promise<DefaultResponse> {
-    return this.dynamicDataService.getAllData(idbaocao, page, limit);
+    return this.dynamicDataService.getAllData(
+      reportCollectionName,
+      page,
+      limit,
+    );
   }
 
   // Tìm kiếm theo trường thông tin gần đúng hoặc theo khoảng thời gian
-  @Get('search/:idbaocao')
+  @Get('search/:reportCollectionName')
   async search(
-    @Param('idbaocao') idbaocao: string,
+    @Param('reportCollectionName') reportCollectionName: string,
     @Query('field') field: string | null,
     @Query('value') value: string | null,
     @Query('dateField') dateField: string | null,
@@ -211,7 +215,7 @@ export class ReportController {
     @Query('limit') limit: number = 10,
   ): Promise<DefaultResponse> {
     return this.dynamicDataService.search(
-      idbaocao,
+      reportCollectionName,
       field,
       value,
       dateField,
