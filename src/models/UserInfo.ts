@@ -3,12 +3,6 @@ type CityControl = {
   name: string;
 };
 
-type Permission = {
-  id: number;
-  description: string;
-  name: string;
-};
-
 export class UserInfo {
   userName: string = '';
   fullName: string = '';
@@ -16,5 +10,5 @@ export class UserInfo {
   cityCode: string = '';
   code: string = '';
   cityControls: CityControl[] = [];
-  permissions: Permission[] = [];
+  permissions: string[] = [];
 }

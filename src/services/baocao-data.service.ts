@@ -16,10 +16,6 @@ interface BaocaoData {
   IdBaoCao: any;
 }
 
-export const unableData: Record<string, any> = {
-  status: 0,
-};
-
 @Injectable()
 export class BaocaoDataService {
   constructor(
@@ -117,9 +113,6 @@ export class BaocaoDataService {
       case 'user':
         const user = await this.userService.getFullUserInfo(req);
         return user[key];
-      case 'unable':
-        // Dùng cho mấy thằng chưa có logic, điền tạm
-        return unableData[key];
       default:
         return null;
     }

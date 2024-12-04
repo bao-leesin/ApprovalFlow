@@ -1,11 +1,11 @@
 import {
-  Controller,
-  Post,
   Body,
-  Get,
-  Put,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -15,16 +15,15 @@ import { ExternalJwtGuard } from '../validation/jwt-guard';
 import { DefaultResponse } from '../models/DefaultResponse';
 import {
   ApiBearerAuth,
-  ApiTags,
   ApiOperation,
-  ApiQuery,
   ApiParam,
+  ApiQuery,
+  ApiTags,
 } from '@nestjs/swagger';
 import { TypeExecutionRule } from '../interfaces/IExcutionDefaultDataRule';
 import { DonViHanhChinhSchema } from '../models/DonViHanhChinh.schema';
 import { TimeHelper } from '../common/helper';
 import { UserInfo } from '../models/UserInfo';
-import { unableData } from '../services/baocao-data.service';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -67,12 +66,6 @@ export class LoaiBaoCaoController {
             ServiceName: 'user',
             ListKey: Object.keys(new UserInfo()).filter(
               (key) => key !== 'constructor' && typeof key === 'string',
-            ),
-          },
-          {
-            ServiceName: 'unable',
-            ListKey: Object.keys(unableData).filter(
-              (key) => typeof key === 'string',
             ),
           },
         ],
