@@ -16,6 +16,7 @@ import {
   ApiBody,
   ApiOperation,
   ApiParam,
+  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
 import { DynamicDataService } from '../services/dynamic-data.service';
@@ -29,6 +30,7 @@ import { IReportTime, IReportVersion } from '../interfaces/Report';
 import { QuyTrinhService } from '../services/quytrinh.service';
 import { Quyen, QuyTrinh } from '../models/QuyTrinh.schema';
 import { UserService } from '../services/external-api.service';
+import { ParsePaginationPipe } from '../common/ParsingMiddleware/ParsePaginationPipe';
 
 @UseGuards(ExternalJwtGuard)
 @ApiBearerAuth()
@@ -189,16 +191,28 @@ export class ReportController {
   }
 
   // Lấy tất cả dữ liệu theo phân trang
+  //ParsePaginationPipe là để convert từ string thành number
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    type: Number,
+    description: 'Page number (default: 1)',
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: Number,
+    description: 'Number of items per page (default: 10)',
+  })
   @Get('all/:reportCollectionName')
   async getAllData(
     @Param('reportCollectionName') reportCollectionName: string,
-    @Query('page') page: number = 1,
-    @Query('limit') limit: number = 10,
+    @Query(new ParsePaginationPipe()) query: { page: number; limit: number },
   ): Promise<DefaultResponse> {
     return this.dynamicDataService.getAllData(
       reportCollectionName,
-      page,
-      limit,
+      query.page,
+      query.limit,
     );
   }
 
@@ -211,8 +225,7 @@ export class ReportController {
     @Query('dateField') dateField: string | null,
     @Query('startDate') startDate: Date | null,
     @Query('endDate') endDate: Date | null,
-    @Query('page') page: number = 1,
-    @Query('limit') limit: number = 10,
+    @Query(new ParsePaginationPipe()) query: { page: number; limit: number },
   ): Promise<DefaultResponse> {
     return this.dynamicDataService.search(
       reportCollectionName,
@@ -221,8 +234,8 @@ export class ReportController {
       dateField,
       startDate,
       endDate,
-      page,
-      limit,
+      query.page,
+      query.limit,
     );
   }
 

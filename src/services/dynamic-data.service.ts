@@ -67,9 +67,7 @@ export class DynamicDataService {
     const skip = (page - 1) * limit;
     const data = await collection.find().skip(skip).limit(limit).toArray();
     // Trả về dữ liệu và thông báo thành công
-    return DefaultResponse.success(
-      'Lấy dữ liệu thành công: ' + data.length + ' bản ghi',
-    );
+    return DefaultResponse.success(data);
   }
 
   // Tìm kiếm theo một trường thông tin gần đúng hoặc theo khoảng thời gian
@@ -110,9 +108,8 @@ export class DynamicDataService {
 
   async getDataBySystemId(collectionName: string, id: string): Promise<object> {
     const collection = this.connection.collection(collectionName);
-    const data = await collection.findOne({
+    return await collection.findOne({
       _id: new mongoose.Types.ObjectId(id),
     });
-    return data;
   }
 }
