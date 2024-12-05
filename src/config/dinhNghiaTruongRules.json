@@ -90,10 +90,10 @@
     "parameters": ["format"]
   },
   {
-    "rule": "futureOrPastDate",
-    "description": "Đảm bảo ngày là quá khứ, tương lai hoặc nằm trong một khoảng thời gian nhất định.",
-    "type": "string",
-    "parameters": ["type", "startDate", "endDate"]
+    "rule": "isFromNow",
+    "description": "Đảm bảo thời gian từ giờ về sau",
+    "type": "boolean",
+    "parameters": ["isFromNow"]
   },
   {
     "rule": "timeRange",
